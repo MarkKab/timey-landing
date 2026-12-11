@@ -426,6 +426,7 @@ header.is-scrolled{background:rgba(243,244,248,.87);border-color:rgba(255,255,25
       <h3 id="project-name">Сайт-портфолио</h3>
       <div class="project-metrics"><div class="project-metric"><span>Затрачено</span><strong id="project-hours">18 ч 40 мин</strong></div><div class="project-metric"><span>Стоимость</span><strong id="project-price">1 200 BYN</strong></div></div>
       <div class="project-insight"><span class="project-insight-label">ТИП ПРОЕКТА</span><div class="project-insight-row"><span class="project-insight-dot" id="project-payment-dot"></span><strong id="project-payment">Оплачиваемый</strong><span class="project-insight-side" id="project-insight-side">Фиксированная стоимость</span></div><p>Время и стоимость проекта всегда рядом — удобно следить за тем, сколько работы уже вложено.</p></div>
+      <div class="project-detail-footer"><span class="project-footer-dot"></span> Здесь всё на своих местах <span class="project-footer-accent">✳</span></div>
     </div>
   </div>
   <p class="project-demo-footnote">Демонстрационные проекты и суммы — для примера.</p>
@@ -435,7 +436,7 @@ header.is-scrolled{background:rgba(243,244,248,.87);border-color:rgba(255,255,25
   <div class="stats-layout">
     <div class="stats-main">
       <div class="stats-topline"><span class="stats-context"><span class="stats-dot"></span> Рабочее время</span><div class="stats-tabs" role="group" aria-label="Период статистики"><button type="button" class="stats-tab is-active" data-period="week" aria-pressed="true">Неделя</button><button type="button" class="stats-tab" data-period="month" aria-pressed="false">Месяц</button></div></div>
-      <div class="stats-number-row"><div><span class="stats-total-label" id="stats-total-label">За эту неделю</span><div class="stats-total" id="stats-total">32 <span>ч</span> 45 <span>мин</span></div></div><span class="stats-chart-note">По дням</span></div>
+      <div class="stats-number-row"><div><span class="stats-total-label" id="stats-total-label">За эту неделю</span><div class="stats-total" id="stats-total">32 <span>ч</span> 45 <span>мин</span></div></div><span class="stats-chart-note"><span id="chart-period-caption">По дням</span> <span aria-hidden="true">↗</span></span></div>
       <div class="stats-bars" id="stats-bars" role="img" aria-label="Пример распределения времени по дням недели">
         <div class="stats-bar-col"><div class="stats-bar" style="--bar-size:64%"><span class="stats-bar-tip">5 ч 20 мин</span></div><span>Пн</span></div>
         <div class="stats-bar-col"><div class="stats-bar" style="--bar-size:78%"><span class="stats-bar-tip">6 ч 30 мин</span></div><span>Вт</span></div>
@@ -447,7 +448,7 @@ header.is-scrolled{background:rgba(243,244,248,.87);border-color:rgba(255,255,25
       </div>
     </div>
     <div class="stats-aside">
-      <div class="stats-aside-top"><span>Время по проектам</span></div>
+      <div class="stats-aside-top"><span>Время по проектам</span><span class="stats-asterisk" aria-hidden="true">✳</span></div>
       <div class="stats-ring" role="img" aria-label="Пример распределения времени между тремя проектами"><div class="stats-ring-inside"><span>3</span><small>проекта</small></div></div>
       <div class="stats-legend"><div><i style="--legend:#A494FF"></i><span>Дизайн сайта</span><strong>48%</strong></div><div><i style="--legend:#76C6FF"></i><span>Иллюстрации</span><strong>32%</strong></div><div><i style="--legend:#FFBA8E"></i><span>Монтаж видео</span><strong>20%</strong></div></div>
       
@@ -595,7 +596,7 @@ header.is-scrolled{background:rgba(243,244,248,.87);border-color:rgba(255,255,25
     document.querySelectorAll('.stats-tab').forEach(tab=>{const on=tab===button;tab.classList.toggle('is-active',on);tab.setAttribute('aria-pressed',String(on))});
     document.getElementById('stats-total-label').textContent=selected.label;
     document.getElementById('stats-total').innerHTML=selected.total;
-    document.querySelector('.stats-chart-note').textContent = button.dataset.period === 'week' ? 'По дням' : 'По неделям';
+    document.getElementById('chart-period-caption').textContent = button.dataset.period === 'week' ? 'По дням' : 'По неделям';
     statsBars.setAttribute('aria-label','Демонстрационное распределение времени: '+selected.names.map((name,i)=>name+' — '+selected.tips[i]).join(', '));
     statsBars.replaceChildren(...selected.names.map((label,i)=>{
       const col=document.createElement('div');col.className='stats-bar-col';

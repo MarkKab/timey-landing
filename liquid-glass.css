@@ -36,10 +36,8 @@ header.is-scrolled {
   backdrop-filter: blur(28px) saturate(160%);
 }
 .btn, .closing-cta { background: var(--stitch-cta); box-shadow: var(--stitch-cta-shadow); }
-.timer-deco, .timer-spark, .closing-haze, .closing-deco, .mobile-art-glow,
-.project-hand-doodle, .hero-star, .hero-star-right { display: none; }
-.timer-visual::before, .orbit-timer::before, .orbit-timer::after, .how-timer-card::before,
-.mobile-today-card::before, .mobile-phone-timer::before, .project-detail::before, .story-quote::before { content: none; }
+.orbit-timer::before, .orbit-timer::after, .how-timer-card::before,
+.mobile-today-card::before, .mobile-phone-timer::before, .project-detail::before { content: none; }
 
 .orbit-design, .how-card-lavender, .mobile-phone-timer-a, [data-project="site"] { --client: #aea2f1; --client-end: #c8bdf1; }
 .orbit-illustration, .how-card-blue, .mobile-phone-timer-b, [data-project="brand"] { --client: #8bc6ec; --client-end: #add5ed; }
@@ -104,8 +102,6 @@ header.is-scrolled {
   *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
 .orbit-timer { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.header-story-link .story-scribble { color: var(--caption); }
-.header-story-link .story-link-star { display: none; }
 @media (pointer: coarse) {
   .orbit-timer-control, .how-toggle { position: relative; }
   .orbit-timer-control::after, .how-toggle::after {
@@ -113,3 +109,8 @@ header.is-scrolled {
     width: max(100%, 64px); height: max(100%, 64px); transform: translate(-50%, -50%);
   }
 }
+
+.stats-chart-note #chart-period-caption { font: inherit; color: inherit; margin: 0; }
+
+/* Keep off-canvas decorative light inside the page on narrow displays. */
+body { overflow-x: clip; }
