@@ -5,7 +5,7 @@ const root = resolve(import.meta.dirname, '..');
 const output = resolve(root, 'dist');
 
 await mkdir(output, { recursive: true });
-for (const page of ['index.html', 'history.html']) {
+for (const page of ['index.html', 'history.html', 'liquid-glass.css']) {
   await copyFile(resolve(root, page), resolve(output, page));
   console.log(`Prepared ${page}`);
 }
