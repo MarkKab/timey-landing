@@ -113,4 +113,4 @@ header.is-scrolled {
 .stats-chart-note #chart-period-caption { font: inherit; color: inherit; margin: 0; }
 
 /* Keep off-canvas decorative light inside the page on narrow displays. */
-body { overflow-x: clip; }
+.mobile-art-glow { max-width: 90%; }
