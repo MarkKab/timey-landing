@@ -41,13 +41,13 @@ header.is-scrolled {
 .timer-visual::before, .orbit-timer::before, .orbit-timer::after, .how-timer-card::before,
 .mobile-today-card::before, .mobile-phone-timer::before, .project-detail::before, .story-quote::before { content: none; }
 
-.orbit-design, .how-card-lavender, .mobile-phone-timer-a, [data-project="site"] { --client: #b7afe2; --client-end: #cfcae9; }
-.orbit-illustration, .how-card-blue, .mobile-phone-timer-b, [data-project="brand"] { --client: #a0c5d9; --client-end: #c1d7e1; }
-.orbit-editing, .how-card-peach, .mobile-waiting-project, [data-project="video"] { --client: #dfb49d; --client-end: #eed5c2; }
-.orbit-personal { --client: #dcb5c8; }
+.orbit-design, .how-card-lavender, .mobile-phone-timer-a, [data-project="site"] { --client: #aea2f1; --client-end: #c8bdf1; }
+.orbit-illustration, .how-card-blue, .mobile-phone-timer-b, [data-project="brand"] { --client: #8bc6ec; --client-end: #add5ed; }
+.orbit-editing, .how-card-peach, .mobile-waiting-project, [data-project="video"] { --client: #efb794; --client-end: #f5cdb4; }
+.orbit-personal { --client: #eea5d0; }
 .orbit-timer, .how-timer-card, .mobile-phone-timer, .mobile-waiting-project {
-  background: linear-gradient(135deg, color-mix(in srgb,var(--client) 9%,var(--glass)),
-    color-mix(in srgb,var(--client) 21%,var(--glass)) 48%,color-mix(in srgb,var(--client) 61%,var(--glass)));
+  background: linear-gradient(135deg, color-mix(in srgb,var(--client) 15%,var(--glass)),
+    color-mix(in srgb,var(--client) 32%,var(--glass)) 48%,color-mix(in srgb,var(--client) 68%,var(--glass)));
   border-color: var(--stitch-light-edge);
   box-shadow: var(--stitch-inner-shadow);
 }
@@ -85,12 +85,12 @@ header.is-scrolled {
 .stats-tabs { background: var(--stitch-track); }
 .stats-context { letter-spacing: normal; font-size: 16px; }
 .stats-dot { display: none; }
-.stats-bar, .stats-bar:hover { background: linear-gradient(180deg,#948caf,#c6bfd9); }
-.stats-ring { background: conic-gradient(#b7afe2 0 47.7%, transparent 47.7% 48.3%, #a0c5d9 48.3% 79.7%, transparent 79.7% 80.3%, #dfb49d 80.3% 99.7%,transparent 99.7%); }
+.stats-bar, .stats-bar:hover { background: linear-gradient(180deg,#a294d4,#c5b9ed); }
+.stats-ring { background: conic-gradient(#aea2f1 0 47.7%, transparent 47.7% 48.3%, #8bc6ec 48.3% 79.7%, transparent 79.7% 80.3%, #efb794 80.3% 99.7%,transparent 99.7%); }
 .stats-ring-inside { width: 62%; height: 62%; background: #faf8f7; }
-.stats-legend > div:nth-child(1) { --key: #b7afe2; }
-.stats-legend > div:nth-child(2) { --key: #a0c5d9; }
-.stats-legend > div:nth-child(3) { --key: #dfb49d; }
+.stats-legend > div:nth-child(1) { --key: #aea2f1; }
+.stats-legend > div:nth-child(2) { --key: #8bc6ec; }
+.stats-legend > div:nth-child(3) { --key: #efb794; }
 .stats-legend i { background: var(--key); }
 .orbit-timer-sub, .how-project-category, .stats-tab, .project-choice-info small, .project-metric span,
 .stats-bar-col, .stats-total-label, .stats-chart-note, .stats-ring-inside small, .project-detail-overline,
