@@ -483,7 +483,7 @@ header .site-main-nav a{display:inline-flex;align-items:center;min-height:44px}
 .project-demo-menu button{display:block;width:100%;min-height:40px;padding:8px 16px;font:inherit;color:inherit;text-align:left;border:0;background:transparent;cursor:pointer}.project-demo-menu button:hover{background:#eee;border-radius:10px}
 @media(max-width:660px){.timey-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.timey-project-grid article{padding:12px;border-radius:20px;min-height:148px}.r59-project-identity h3{font-size:15px}.r59-project-identity{padding-left:12px}.r59-project-identity:before{width:7px}.r59-price-pill{padding:6px 8px}}
 
-.timey-project-grid{display:block;width:100vw;max-width:none;margin-inline:calc(50% - 50vw);overflow:clip}
+.timey-project-grid{display:block;width:min(100vw,1360px);max-width:none;margin-inline:calc(50% - min(50vw,680px));overflow:clip}
 .project-ribbon{overflow:clip;padding-block:8px}
 .ribbon-track,.ribbon-set{display:flex;width:max-content}
 .ribbon-track{animation:project-drift 100s linear infinite}
@@ -495,7 +495,7 @@ header .site-main-nav a{display:inline-flex;align-items:center;min-height:44px}
 @media(hover:hover){.project-ribbon:hover .ribbon-track{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.project-ribbon{overflow-x:auto}.ribbon-track{animation:none}.ribbon-set+.ribbon-set{display:none}}
 
-/* Shared editorial measure; project ribbons extend to the viewport edges. */
+/* Shared editorial measure; project ribbons fade just outside the content. */
 .shell{max-width:1328px;padding-inline:clamp(20px,5vw,64px)}
 .shell :is(.hero,.project-section,.stats-section,.mobile-section,.closing-section,.landing-footer){width:100%;max-width:none;margin-inline:0}
 .shell :is(.project-section,.stats-section,.mobile-section,.landing-footer){padding-inline:0}
