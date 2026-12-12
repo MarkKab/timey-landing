@@ -195,30 +195,57 @@
 @media(prefers-reduced-motion:reduce){.stats-bar{transition:none}}
 
 /* SECTION 06: mobile web-app showcase */
-.mobile-section{max-width:1280px;margin:0 auto;padding:110px clamp(8px,3.5vw,56px) 75px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(25px,5vw,75px)}
-.mobile-copy{align-self:center;padding-bottom:30px}
+.mobile-section{scroll-margin-top:22px;max-width:1280px;margin:0 auto;padding:110px clamp(8px,3.5vw,56px) 75px;display:grid;grid-template-columns:minmax(0,1.54fr) minmax(0,1fr);align-items:center;gap:clamp(24px,3.5vw,54px)}
+.mobile-copy{align-self:center}
+.mobile-copy h3{margin:28px 0 0;font-size:18px;line-height:1.4;font-weight:650}
 .mobile-eyebrow{font-size:12px;letter-spacing:.22em;font-weight:700;color:#9295a3}
 .mobile-copy h2{font-size:clamp(39px,4.85vw,68px);line-height:1.12;letter-spacing:-.022em;font-weight:680;margin:25px 0 22px}
 .mobile-copy h2 span{color:inherit}
 .mobile-copy p{max-width:510px;margin:0;color:#71788a;line-height:1.72;font-size:clamp(16px,1.45vw,19px)}
-.install{list-style:none;margin:28px 0 0;padding:0;counter-reset:ios;font-size:18px}
-.install li{position:relative;counter-increment:ios;padding:20px 0 20px 56px;line-height:1.45;border-top:1px solid #29293920}
-.install li::before{position:absolute;left:0;top:14px;content:counter(ios);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--stitch-lens);box-shadow:var(--stitch-lens-shadow);font-weight:600;color:#564297}
+.install{list-style:none;margin:12px 0 0;padding:0;counter-reset:ios;font-size:16px}
+.install li{position:relative;counter-increment:ios;padding:16px 0 16px 48px;line-height:1.45;border-top:1px solid #29293920}
+.install li::before{position:absolute;left:0;top:10px;content:counter(ios);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--stitch-lens);box-shadow:var(--stitch-lens-shadow);font-weight:600;color:#564297}
 .install svg{vertical-align:middle;color:#564297}
-@media(min-width:951px){.mobile-art{grid-column:1;grid-row:1}.mobile-section .mobile-copy{padding-left:16px}}
+@media(min-width:951px){.mobile-art{grid-column:1;grid-row:1}}
 @media(max-width:950px){.install{font-size:16px}.install li{padding-left:48px}}
-.mobile-art{height:680px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate;min-width:0}
+/* Both devices use one composition, scaled to the available column width. */
+.mobile-art{
+  position:relative;isolation:isolate;container-type:inline-size;
+  width:100%;max-width:740px;min-width:0;aspect-ratio:1.5;margin:auto;
+}
+.macbook{position:absolute;top:4%;left:0;width:88%;transform:perspective(1600px) rotateY(-9deg) rotateX(3deg) rotateZ(-2deg)}
+.macbook-lid{
+  position:relative;margin:auto;width:87%;padding:1.65% 1.65% 2.75%;
+  border-radius:3.6% 3.6% 1% 1% / 5.4% 5.4% 1.6% 1.6%;
+  background:linear-gradient(140deg,#27282b,#0c0c0d 35%,#141415 90%);
+  box-shadow:0 0 0 1px #414146,0 0 0 2px #d7d6d4,2px 0 0 2px #858485,0 12px 28px -7px #34324b33;
+}
+.macbook-lid img{display:block;width:100%;height:auto;border-radius:1.8% 1.8% .4% .4% / 3% 3% .6% .6%}
+.macbook-lid::before{
+  content:"";position:absolute;left:44.5%;top:2.45%;width:11%;height:3.7%;
+  background:radial-gradient(circle at center,#35475b 0 3%,#11121a 4% 7%,#080809 8%);border-radius:0 0 .65cqw .65cqw
+}
+.macbook-lid::after{content:"";position:absolute;inset:auto 4% 0;height:2%;background:linear-gradient(90deg,#353537,#141415 10% 90%,#282829)}
+.macbook-base{
+  position:relative;margin-top:-.55%;height:2.5cqw;border-radius:.4cqw .4cqw 2.8cqw 2.8cqw / .3cqw .3cqw 2.2cqw 2.2cqw;
+  background:linear-gradient(#fff9,transparent 24% 61%,#39373a66 96%),
+    linear-gradient(90deg,#73747a,#fbfbfe 2%,#acadb2 5%,#dbdce0 14%,#f1f0f1 45%,#c9cacf 75%,#a0a1a7 95%,#fefeff 98%,#777779);
+  box-shadow:inset 0 1px 0 #fffe,inset 0 -1px 1px #4c4a4b90,0 .8cqw 1.2cqw -.6cqw #26252f69
+}
+.macbook-base::before{content:"";position:absolute;left:42%;width:16%;height:44%;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#aaa9ac,#79797e 7%,#b9b9bd 18% 82%,#89898e 93%,#d9d9db);box-shadow:inset 0 -1px 1px #fff8}
+.macbook::before{content:"";position:absolute;bottom:-4%;left:5%;width:92%;height:8%;border-radius:50%;background:#30294548;filter:blur(1.6cqw)}
+.phone-position{position:absolute;right:0;bottom:1%;width:26%;height:81.23%;display:grid;place-content:center}
 .mobile-art-glow{position:absolute;z-index:-1;filter:blur(48px);border-radius:50%;pointer-events:none}
 .mobile-art-glow-a{width:360px;height:390px;background:rgba(164,148,255,.21);top:16%;left:10%}
 .mobile-art-glow-b{width:270px;height:270px;background:rgba(118,198,255,.24);bottom:6%;right:3%}
 .mobile-star{position:absolute;color:#a494ff;pointer-events:none}
-.mobile-star-one{font-size:39px;top:11%;right:10%}
-.mobile-star-two{font-size:24px;bottom:17%;left:3%;color:#ffba8e}
+.mobile-star-one{font-size:35px;top:2%;right:6%}
+.mobile-star-two{font-size:24px;bottom:3%;left:12%;color:#ffba8e}
 /* The display and the left titanium rail meet at the front edge. */
 .iphone{
-  --yaw:32deg;--roll:7deg;--pitch:-5deg;--device-scale:1;
+  --yaw:28deg;--roll:6deg;--pitch:-5deg;--device-scale:.49;
   width:302px;height:629px;position:relative;flex:none;transform-style:preserve-3d;
-  transform:perspective(1480px) scale(var(--device-scale)) rotateZ(var(--roll)) rotateX(var(--pitch)) rotateY(var(--yaw));
+  scale:var(--device-scale);transform:perspective(1480px) rotateZ(var(--roll)) rotateX(var(--pitch)) rotateY(var(--yaw));
   transition:transform .6s cubic-bezier(.22,1,.36,1)
 }
 .iphone-face{
@@ -226,12 +253,6 @@
   background:linear-gradient(90deg,#666462,#fcf8ee 1%,transparent 1.6% 98.4%,#fffaf4 99%,#5b5957),
     linear-gradient(165deg,#fffdf6,#aca9a6 8%,#696968 18%,#dedbd6 28%,#777675 48%,#e2e0df 80%,#878481 95%,#edece9);
   box-shadow:inset 0 0 0 1px #666460,inset 0 0 0 2px #ffffff8c
-}
-/* Keep the screenshot sharp when the display is projected on a 1x screen. */
-@supports (zoom:2){
-  @media(max-resolution:1.25dppx){
-    .iphone-face{zoom:2;width:302px;height:629px;transform-origin:0 0;transform:scale(.5)}
-  }
 }
 .iphone-face::before{content:"";position:absolute;inset:3px;border-radius:49px;background:#090909;box-shadow:0 0 0 1px #323130,inset 1px 1px 1px #848381,inset -1px -1px 1px #565553}
 .iphone-face::after{content:"";position:absolute;top:5px;left:42%;width:16%;height:2px;background:#000;border-radius:100%;box-shadow:0 1px 0 #292928}
@@ -259,8 +280,10 @@
 .island::after{content:"";position:absolute;top:7px;right:8px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 58% 35%,#4f577a 2%,#20253b 16%,#0b0b11 37%,#18171b 52%,#050505 68%);box-shadow:0 0 1px #303030}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.iphone:hover{--yaw:21deg;--roll:3deg;--pitch:-2deg}}
 @media(prefers-reduced-motion:reduce){.iphone{transition:none}}
-@media(max-width:560px){.iphone{--device-scale:.87;--roll:5deg}}
-@media(max-width:375px){.iphone{--device-scale:.79;--roll:4deg}}
+@media(max-width:600px){.iphone{--device-scale:.36;--roll:5deg}}
+@supports (width:1cqw) and (transform:scale(tan(atan2(1px, 1px)))){
+  .iphone{--device-scale:tan(atan2(26cqw,302px))}
+}
 /* SECTION 07: final personal invitation */
 .closing-section{max-width:1190px;min-height:560px;margin:25px auto 45px;border-radius:44px;background:#e9e7f4;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:95px 30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
 .closing-haze{position:absolute;z-index:-1;border-radius:50%;filter:blur(45px);pointer-events:none}
@@ -282,9 +305,9 @@
 .landing-footer{max-width:1190px;margin:0 auto;padding:15px 10px 45px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#999cac;font-size:12px}
 .landing-footer-brand{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:-2px;color:#1c1d24}
 .landing-footer>a:last-child{color:#717688;font-weight:640}
-@media(max-width:950px){.mobile-section{grid-template-columns:1fr;gap:20px;padding-top:75px}.mobile-copy{padding:0;max-width:680px}.mobile-art{height:680px}.mobile-demo-note{grid-column:1}.closing-section{margin-left:0;margin-right:0}}
-@media(max-width:560px){.mobile-section{padding:70px 0 65px}.mobile-copy h2{font-size:clamp(39px,9vw,54px)}.mobile-copy p{font-size:16px}.mobile-art{height:602px;max-width:100%}.closing-section{min-height:510px;border-radius:31px;padding:75px 20px}.closing-content h2{font-size:clamp(49px,11vw,68px)}.closing-content p{font-size:16px}.closing-deco-left{left:5%;top:17%;font-size:24px}.closing-deco-right{right:7%;bottom:12%;font-size:27px}.landing-footer{flex-wrap:wrap;padding:10px 3px 35px}.landing-footer span{order:3;width:100%}}
-@media(max-width:375px){.mobile-art{height:550px}.closing-section{padding:68px 13px}}
+@media(max-width:950px){.mobile-section{grid-template-columns:minmax(0,1fr);gap:0;padding-top:75px}.mobile-copy{display:contents}.mobile-copy p{max-width:620px}.mobile-art{grid-row:3;margin-block:32px 10px}.mobile-instructions{max-width:620px}.mobile-demo-note{grid-column:1}.closing-section{margin-left:0;margin-right:0}}
+@media(max-width:560px){.mobile-section{padding:70px 0 65px}.mobile-copy h2{font-size:clamp(39px,9vw,54px)}.mobile-copy p{font-size:16px}.closing-section{min-height:510px;border-radius:31px;padding:75px 20px}.closing-content h2{font-size:clamp(49px,11vw,68px)}.closing-content p{font-size:16px}.closing-deco-left{left:5%;top:17%;font-size:24px}.closing-deco-right{right:7%;bottom:12%;font-size:27px}.landing-footer{flex-wrap:wrap;padding:10px 3px 35px}.landing-footer span{order:3;width:100%}}
+@media(max-width:375px){.closing-section{padding:68px 13px}}
 @media(prefers-reduced-motion:reduce){.closing-cta{transition:none}}
 
 .landing-footer-brand{display:block;width:68px;font-size:initial;letter-spacing:normal;line-height:0;transform:none}
@@ -633,40 +656,51 @@ header .nav-toggle[aria-expanded=true]+nav{display:flex;position:absolute;top:10
 </section>
 <section class="mobile-section" id="mobile" aria-labelledby="mobile-heading">
   <div class="mobile-copy">
-    <h2 id="mobile-heading">Timey на главном экране iPhone</h2>
-    <p>Добавь ярлык один раз и открывай таймеры прямо с&nbsp;главного экрана.</p>
-    <ol class="install">
-      <li>Открой трекер в Safari.</li>
-      <li>Нажми «Поделиться» <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v13h16V9h-3"/></svg></li>
-      <li>Выбери «На экран „Домой“», затем «Добавить».</li>
-    </ol>
+    <h2 id="mobile-heading">На компьютере и&nbsp;телефоне</h2>
+    <p>Запусти таймер на компьютере и следи за временем с&nbsp;телефона. Для этого открой Timey в браузере и войди в один и тот же аккаунт на обоих устройствах.</p>
+    <div class="mobile-instructions">
+      <h3>Как добавить Timey на экран iPhone</h3>
+      <ol class="install">
+        <li>Открой трекер в Safari.</li>
+        <li>Нажми «Поделиться» <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v13h16V9h-3"/></svg></li>
+        <li>Выбери «На экран „Домой“», затем «Добавить».</li>
+      </ol>
+    </div>
   </div>
-  <div class="mobile-art" aria-label="Демонстрация мобильного интерфейса Timey">
+  <div class="mobile-art">
     <span class="mobile-art-glow mobile-art-glow-a" aria-hidden="true"></span><span class="mobile-art-glow mobile-art-glow-b" aria-hidden="true"></span>
     <span class="mobile-star mobile-star-one" aria-hidden="true">✳</span><span class="mobile-star mobile-star-two" aria-hidden="true">✦</span>
-    <div class="iphone" role="img" aria-label="Timey на iPhone. Главная с дневным итогом, четырьмя таймерами и списком «Подождут»">
-      <div class="iphone-back"></div>
-      <i class="iphone-core" style="--depth:-28px"></i>
-      <i class="iphone-core" style="--depth:-24px"></i>
-      <i class="iphone-core" style="--depth:-20px"></i>
-      <i class="iphone-core" style="--depth:-16px"></i>
-      <i class="iphone-core" style="--depth:-12px"></i>
-      <i class="iphone-core" style="--depth:-8px"></i>
-      <i class="iphone-core" style="--depth:-4px"></i>
-      <div class="iphone-rail">
-        <i class="side-key action-key"></i><i class="side-key volume-up"></i><i class="side-key volume-down"></i>
+    <div class="macbook">
+      <div class="macbook-lid">
+        <img src="timey-desktop.jpg" alt="Timey на MacBook с таймерами проектов и итогом за день" width="1440" height="900" loading="lazy">
       </div>
-      <div class="iphone-face">
-        <div class="iphone-display">
-          <div class="ios-status" aria-hidden="true">
-            <span>9:41</span><i class="island"></i>
-            <svg viewBox="0 0 72 14" fill="currentColor">
-              <rect y="8" width="3.4" height="5" rx="1"/><rect x="4.7" y="6" width="3.4" height="7" rx="1"/><rect x="9.4" y="3.5" width="3.4" height="9.5" rx="1"/><rect x="14.1" y="1" width="3.4" height="12" rx="1"/>
-              <path d="M22 4Q30.5-3 39 4L37 6Q30.5 1 24 6ZM25 7Q30.5 2.7 36 7L34 9Q30.5 6.3 27 9ZM28 10Q30.5 8 33 10L30.5 13Z"/>
-              <rect x="44" y="1" width="24" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".45"/><rect x="45.7" y="2.7" width="20.6" height="8.6" rx="2"/><path opacity=".55" d="M69.5 5q3 2 0 4Z"/>
-            </svg>
+      <div class="macbook-base"></div>
+    </div>
+    <div class="phone-position">
+      <div class="iphone" role="img" aria-label="Timey на iPhone. Главная с дневным итогом, четырьмя таймерами и списком «Подождут»">
+        <div class="iphone-back"></div>
+        <i class="iphone-core" style="--depth:-28px"></i>
+        <i class="iphone-core" style="--depth:-24px"></i>
+        <i class="iphone-core" style="--depth:-20px"></i>
+        <i class="iphone-core" style="--depth:-16px"></i>
+        <i class="iphone-core" style="--depth:-12px"></i>
+        <i class="iphone-core" style="--depth:-8px"></i>
+        <i class="iphone-core" style="--depth:-4px"></i>
+        <div class="iphone-rail">
+          <i class="side-key action-key"></i><i class="side-key volume-up"></i><i class="side-key volume-down"></i>
+        </div>
+        <div class="iphone-face">
+          <div class="iphone-display">
+            <div class="ios-status" aria-hidden="true">
+              <span>9:41</span><i class="island"></i>
+              <svg viewBox="0 0 72 14" fill="currentColor">
+                <rect y="8" width="3.4" height="5" rx="1"/><rect x="4.7" y="6" width="3.4" height="7" rx="1"/><rect x="9.4" y="3.5" width="3.4" height="9.5" rx="1"/><rect x="14.1" y="1" width="3.4" height="12" rx="1"/>
+                <path d="M22 4Q30.5-3 39 4L37 6Q30.5 1 24 6ZM25 7Q30.5 2.7 36 7L34 9Q30.5 6.3 27 9ZM28 10Q30.5 8 33 10L30.5 13Z"/>
+                <rect x="44" y="1" width="24" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".45"/><rect x="45.7" y="2.7" width="20.6" height="8.6" rx="2"/><path opacity=".55" d="M69.5 5q3 2 0 4Z"/>
+              </svg>
+            </div>
+            <img src="timey-mobile.jpg" alt="" width="786" height="1554" loading="lazy">
           </div>
-          <img src="timey-mobile.jpg" alt="" width="786" height="1554" loading="lazy">
         </div>
       </div>
     </div>
