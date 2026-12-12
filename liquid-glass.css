@@ -24,9 +24,9 @@
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", sans-serif;
   --caption: #56565f;
 }
-body, .mobile-phone-screen { background: var(--stitch-canvas); color: var(--stitch-ink); }
+body { background: var(--stitch-canvas); color: var(--stitch-ink); }
 header.is-scrolled, .project-picker, .project-detail, .stats-main, .stats-aside,
-.mobile-today-card, .closing-section, .story-quote {
+.closing-section, .story-quote {
   background: var(--stitch-glass);
   border: .5px solid var(--stitch-light-edge);
   box-shadow: var(--stitch-glass-shadow);
@@ -37,33 +37,30 @@ header.is-scrolled {
 }
 .btn, .closing-cta { background: var(--stitch-cta); box-shadow: var(--stitch-cta-shadow); }
 .orbit-timer::before, .orbit-timer::after, .how-timer-card::before,
-.mobile-today-card::before, .mobile-phone-timer::before, .project-detail::before { content: none; }
+.project-detail::before { content: none; }
 
-.orbit-design, .how-card-lavender, .mobile-phone-timer-a, [data-project="site"] { --client: #aea2f1; --client-end: #c8bdf1; }
-.orbit-illustration, .how-card-blue, .mobile-phone-timer-b, [data-project="brand"] { --client: #8bc6ec; --client-end: #add5ed; }
-.orbit-editing, .how-card-peach, .mobile-waiting-project, [data-project="video"] { --client: #efb794; --client-end: #f5cdb4; }
+.orbit-design, .how-card-lavender, [data-project="site"] { --client: #aea2f1; --client-end: #c8bdf1; }
+.orbit-illustration, .how-card-blue, [data-project="brand"] { --client: #8bc6ec; --client-end: #add5ed; }
+.orbit-editing, .how-card-peach, [data-project="video"] { --client: #efb794; --client-end: #f5cdb4; }
 .orbit-personal { --client: #eea5d0; }
-.orbit-timer, .how-timer-card, .mobile-phone-timer, .mobile-waiting-project {
+.orbit-timer, .how-timer-card {
   background: linear-gradient(135deg, color-mix(in srgb,var(--client) 15%,var(--glass)),
     color-mix(in srgb,var(--client) 32%,var(--glass)) 48%,color-mix(in srgb,var(--client) 68%,var(--glass)));
   border-color: var(--stitch-light-edge);
   box-shadow: var(--stitch-inner-shadow);
 }
 .orbit-timer, .how-timer-card { border-radius: clamp(16px, 4vw, 26px); }
-.orbit-timer-clock, .how-big-time, .mobile-phone-hours { font-weight: 700; color: #292c35; letter-spacing: -.025em; }
-.orbit-timer-control, .how-toggle, .mobile-phone-timer-b .mobile-phone-round, .mobile-waiting-play {
+.orbit-timer-clock, .how-big-time { font-weight: 700; color: #292c35; letter-spacing: -.025em; }
+.orbit-timer-control, .how-toggle {
   background: #1c1d24; color: white; box-shadow: none;
 }
-.orbit-timer-control[aria-pressed="true"], .how-toggle.is-running, .mobile-phone-round.is-active {
+.orbit-timer-control[aria-pressed="true"], .how-toggle.is-running {
   background: transparent; color: #1c1d24; box-shadow: inset 0 0 0 2px currentColor;
 }
-:is(.orbit-timer,.how-timer-card):has([aria-pressed="true"]), .mobile-phone-timer:has(.is-active) {
+:is(.orbit-timer,.how-timer-card):has([aria-pressed="true"]) {
   border-color: color-mix(in srgb,var(--client) 65%,transparent);
   box-shadow: 0 0 26px 4px color-mix(in srgb,var(--client) 48%,transparent);
 }
-.mobile-waiting-project { color: var(--stitch-ink); }
-.mobile-phone-nav { background: #1c1d24; color: white; border-radius: 999px; }
-.mobile-phone-nav > span, .mobile-phone-nav .mobile-nav-add { color: white; }
 .project-choice {
   display: grid; grid-template-rows: auto auto 1fr; gap: 4px; padding: 16px;
   min-height: 112px; border-radius: 20px;
@@ -92,9 +89,9 @@ header.is-scrolled {
 .stats-legend i { background: var(--key); }
 .orbit-timer-sub, .how-project-category, .stats-tab, .project-choice-info small, .project-metric span,
 .stats-bar-col, .stats-total-label, .stats-chart-note, .stats-ring-inside small, .project-detail-overline,
-.mobile-preview-timer-body small, .project-demo-footnote, .stats-disclaimer, .mobile-demo-note,
+.project-demo-footnote, .stats-disclaimer, .mobile-demo-note,
 .how-kicker, .project-kicker, .stats-eyebrow, .closing-eyebrow, .project-picker-hint,
-.closing-content h2 span, .story-quote strong, .header-story-link { color: var(--caption); }
+.story-quote strong, .header-story-link { color: var(--caption); }
 :where(button,a):focus-visible, .project-choice:focus-visible, .stats-tab:focus-visible {
   outline: 2px solid #25242a; outline-offset: 3px;
 }
