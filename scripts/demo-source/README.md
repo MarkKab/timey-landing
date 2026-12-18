@@ -1,0 +1,4 @@
+# Timey read-only demo
+Uses actual UI from MarkKab/timey commit 4eb5b7b524a5301ab89a4bb80b6795f1133c4768. The static demo is served at /demo/ on the landing site, never from the application origin. It has an independent fixture-only data adapter (writes are rejected), no service worker, and a network-blocking CSP. Only navigation, inspection, and opening menus are enabled.
+
+To rebuild, use a disposable checkout of the app at that commit, install its locked dependencies, copy this directory to demo-source in that checkout, then run python demo-source/prepare.py. Create demo-public and copy app-icon.svg, auth-panel.svg, favicon.svg and timey-widget-wheel.svg from public. Run node_modules/.bin/vite build --config demo-source/vite.demo.mjs. Replace the landing repo's demo directory with demo-dist. Never run prepare.py in the working app checkout. Verify the six views, read-only behaviour, absence of API network requests, and the hero CTA before deploying.

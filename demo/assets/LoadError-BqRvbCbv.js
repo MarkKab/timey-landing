@@ -1,0 +1,1 @@
+import{o as e,s as t}from"./i18n-CyLgAigl.js";var n=t();function r({onRetry:t}){let{t:r}=e();return(0,n.jsxs)(`div`,{className:`empty-state`,style:{padding:`32px 0`},children:[(0,n.jsx)(`p`,{children:r(`common.loadError`)}),t&&(0,n.jsx)(`button`,{className:`btn btn-outline`,onClick:t,style:{marginTop:12},children:r(`common.retry`)})]})}export{r as t};
