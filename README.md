@@ -30,3 +30,7 @@ No DNS or custom domain is required for the initial test. The existing Pages sit
 ### Triggering a build after changing branch
 
 After changing the Cloudflare production branch from `main` to `feat/hero-v1`, do **not** retry a build labeled `main`: retry reuses the old revision. Push a new commit to `feat/hero-v1` to trigger an automatic production build. The build details must show `feat/hero-v1` before checking deployment results.
+
+## Search indexing (production Pages)
+
+The canonical public host is `https://timey.by`. Russian and English landing and history pages are listed in `sitemap.xml`; Demo is intentionally noindex. `npm run build` copies the IndexNow public verification file and headers. After a confirmed production Pages update, run `node scripts/notify-indexnow.mjs / /en/ /history /en/history` with only the paths actually added or changed. The command checks live canonical responses before notifying. Do not submit demo, app, or preview URLs; this is not part of the build itself.
