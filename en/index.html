@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en"><head>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#F4F0EF"/><title>Timey — Time tracker for freelancers and creatives</title>
+<meta name="description" content="Timey is a simple online time tracker for freelancers and small studios. Track your projects and clients, see your effective hourly rate, and explore the demo without signing up.">
+<link rel="canonical" href="https://timey.by/en/"><link rel="alternate" hreflang="ru" href="https://timey.by/"><link rel="alternate" hreflang="en" href="https://timey.by/en/"><link rel="alternate" hreflang="x-default" href="https://timey.by/">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Timey"><meta property="og:url" content="https://timey.by/en/"><meta property="og:title" content="Timey — Time tracker for freelancers and creatives"><meta property="og:description" content="Track time by project, see what an hour of your work actually earns, and explore the demo without signing up.">
+<meta property="og:locale:alternate" content="ru_RU"><meta property="og:image" content="https://timey.by/timey-desktop.jpg"><meta property="og:image:width" content="1440"><meta property="og:image:height" content="900"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://timey.by/#website","name":"Timey","url":"https://timey.by/","inLanguage":["ru","en"]},{"@type":"WebApplication","@id":"https://timey.by/#app","name":"Timey","url":"https://timey.by/en/","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","description":"Timey is a simple online time tracker for freelancers and small studios. Track your projects and clients and see your effective hourly rate.","inLanguage":"en","featureList":["Project time tracking","Clients and projects","Fixed-price and hourly billing","Time and income statistics"],"image":"https://timey.by/timey-desktop.jpg"}]}</script><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",sans-serif;color:#1c1d24;background:#f3f4f8;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse 40% 40% at 85% 65%,#e7e5ff88,transparent),#f3f4f8}a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding:32px clamp(24px,5.5vw,88px)}header{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-family:Georgia,serif;font-size:36px;font-weight:900;font-style:italic;letter-spacing:-3px;transform:rotate(-5deg)}nav{display:flex;gap:32px;color:#73798b;font-size:14px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:15px;border:0;border-radius:999px;padding:17px 27px;background:#1c1d24;color:white;font-weight:600;font-size:14px;box-shadow:0 8px 20px #1c1d2420;white-space:nowrap}.btn:hover{transform:translateY(-2px)}.hero{min-height:710px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}.copy{position:relative;z-index:2}.eyebrow{font-size:13px;letter-spacing:.26em;color:#777e92;font-weight:600;text-transform:uppercase}h1{font-size:clamp(48px,5.6vw,82px);line-height:1.07;letter-spacing:-.065em;margin:25px 0 29px;font-weight:700}.desc{font-size:clamp(17px,1.45vw,21px);line-height:1.65;color:#626a7c;max-width:560px}.actions{display:flex;align-items:center;gap:25px;margin-top:40px}.secondary{font-size:14px;font-weight:550;display:flex;align-items:center;gap:13px}.play{width:45px;height:45px;border-radius:50%;background:white;display:grid;place-items:center;box-shadow:0 6px 25px #20221f0a}.visual{position:relative;height:530px;min-width:0}.app{position:absolute;top:48px;left:10%;width:93%;height:345px;background:#ffffffc9;border:1px solid white;border-radius:27px;box-shadow:0 22px 65px #40465d17;display:grid;grid-template-columns:120px 1fr;overflow:hidden;backdrop-filter:blur(18px);transform:rotate(3deg)}.side{border-right:1px solid #dce0eb80;padding:22px 14px}.side .brand{font-size:25px;margin-bottom:30px}.navitem{padding:11px 9px;font-size:12px;color:#8b8fa0;border-radius:10px}.navitem.active{background:#a494ff22;color:#6553bf}.dashboard{padding:23px 24px}.dashboard h2{font-size:23px;margin:0 0 5px}.date{font-size:12px;color:#9a9fb0}.today{margin-top:23px;border-radius:18px;background:white;padding:18px;box-shadow:0 5px 18px #20221f08}.project-name{font-size:12px;display:flex;align-items:center;gap:8px}.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}.timer{font-size:32px;font-weight:650;letter-spacing:-.04em;margin-top:9px}.timer button{border:0;border-radius:50%;background:#a494ff;color:white;width:38px;height:38px;float:right;cursor:pointer}.rows{margin-top:14px}.entry{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #edf0f5;font-size:12px;color:#5f6474}.floating{position:absolute;width:205px;min-height:156px;border-radius:25px;border:1px solid #ffffffd9;box-shadow:0 18px 35px #454b6116;backdrop-filter:blur(18px);padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .3s}.floating strong{font-size:27px;letter-spacing:-.04em}.floating small{font-size:12px;color:#616779}.purple{left:0;bottom:45px;background:#a494ff7a;transform:rotate(-7deg)}.blue{left:37%;bottom:0;background:#76c6ff85;transform:rotate(-4deg)}.peach{right:-4%;bottom:30px;background:#ffba8e85;transform:rotate(7deg)}.pink{background:#ff94c450}.floating .dot{width:19px;height:19px}.floating:hover{transform:translateY(-12px) rotate(0)}.glow{position:absolute;width:350px;height:350px;filter:blur(60px);opacity:.27;pointer-events:none;border-radius:50%;background:linear-gradient(140deg,#a494ff,#76c6ff,#ffba8e);left:20%;top:12%}.note{font-size:12px;color:#a2a7b4;text-align:center;margin-top:0;padding-bottom:20px}@media(max-width:980px){nav{display:none}.hero{grid-template-columns:1fr;gap:5px;padding-top:90px}.visual{width:min(680px,100%);margin:auto}.app{left:7%}.shell{padding:24px}.hero{min-height:0}h1{font-size:clamp(46px,8vw,72px)}}@media(max-width:560px){header>.btn{padding:12px 16px;font-size:12px}.brand{font-size:30px}.hero{padding-top:65px}.eyebrow{font-size:10px}h1{font-size:clamp(42px,11vw,60px)}.desc{font-size:16px}.actions{gap:16px;flex-wrap:wrap}.secondary{font-size:12px}.visual{height:380px;transform:scale(.85);transform-origin:top left;width:117%;margin-top:20px}.app{width:100%;height:300px;grid-template-columns:90px 1fr}.side{padding:15px 8px}.side .brand{font-size:19px}.navitem{font-size:10px}.dashboard{padding:20px 14px}.dashboard h2{font-size:19px}.floating{width:155px;min-height:120px;padding:15px;border-radius:20px;gap:8px}.floating strong{font-size:21px}.purple{bottom:0}.blue{left:34%;bottom:-30px}.peach{right:0;bottom:0}.note{padding-top:30px}}
+
+/* Hero refinement v0.2 — aligned with Timey's visual tokens */
+:root{--bg:#F3F4F8;--text:#1C1D24;--glass:rgba(255,255,255,.72);--glass-border:rgba(255,255,255,.82);--radius:24px;--shadow:0 10px 36px rgba(28,29,36,.06),0 1px 2px rgba(28,29,36,.04);--ease-out:cubic-bezier(.22,1,.36,1)}
+.brand{display:inline-flex;align-items:center;transform:none;letter-spacing:normal;font-family:inherit;font-size:inherit;font-style:normal}.brand .logo-svg{width:100px;height:auto;display:block}.side .brand .logo-svg{width:70px}.shell{max-width:1480px}.hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(55px,6vw,110px)}h1{font-size:clamp(46px,5vw,72px);line-height:1.12;letter-spacing:-.022em}.desc{max-width:520px}.visual{height:550px}.app{left:12%;top:40px;width:86%;height:340px;transform:rotate(1.2deg);background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);border-radius:24px;backdrop-filter:blur(18px)}.side{background:linear-gradient(165deg,rgba(255,255,255,.78),rgba(236,237,242,.72))}.navitem.active{background:linear-gradient(135deg,#C9CBD2,#F2F3F6);color:#1c1d24}.today{background:rgba(255,255,255,.5);border:1px solid white;border-radius:22px}.floating{width:175px;min-height:140px;padding:20px;border-radius:24px;box-shadow:var(--shadow);gap:10px}.purple{left:-3%;bottom:76px;transform:rotate(-6deg);background:color-mix(in srgb,#a494ff 35%,white)}.blue{left:37%;bottom:0;transform:rotate(4deg);background:color-mix(in srgb,#76c6ff 35%,white)}.peach{right:-7%;bottom:82px;transform:rotate(7deg);background:color-mix(in srgb,#ffba8e 38%,white)}.floating:hover{transform:translateY(-10px) rotate(0deg)}.glow{opacity:.15;filter:blur(85px)}.note{display:none}.btn,.floating{transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:18px}.visual{height:540px}.app{left:12%;width:82%}.floating{width:175px}.purple{left:4%}.blue{left:40%}.peach{right:0}}
+@media(max-width:560px){.brand .logo-svg{width:82px}.side .brand .logo-svg{width:54px}.hero{gap:20px}.visual{height:370px;transform:scale(.84);transform-origin:top left;width:119%}.app{left:8%;width:91%;height:300px}.floating{width:142px;min-height:117px;padding:14px;gap:7px}.purple{left:0;bottom:27px}.blue{left:37%;bottom:-10px}.peach{right:0;bottom:28px}h1{font-size:clamp(42px,10vw,58px)}}
+@media(prefers-reduced-motion:reduce){.floating,.btn{transition:none}}
+
+/* Screenshot-based Timey app preview */
+.real-visual{height:590px;display:flex;align-items:center;justify-content:center}.real-window{width:780px;height:575px;flex:none;display:grid;grid-template-columns:195px 1fr;gap:30px;padding:18px 24px;background:#F3F4F8;border-radius:27px;box-shadow:0 24px 75px #31384913;border:1px solid #ffffffb0;transform:scale(.78);transform-origin:center;overflow:hidden}.real-sidebar{padding:4px 0}.real-logo{height:75px;display:flex;align-items:flex-start;justify-content:center}.real-logo svg{width:140px;height:65px}.real-new{background:#1c1d24;color:white;border-radius:999px;padding:14px 17px;font-size:13px;font-weight:700;margin-bottom:18px}.real-nav{padding:9px;background:linear-gradient(145deg,#ffffffd9,#e8e9ed9c);border:1px solid white;border-radius:22px;box-shadow:0 10px 25px #1c1d2410}.real-nav div{font-size:13px;font-weight:550;color:#82889a;padding:11px 12px;border-radius:12px}.real-nav .selected{color:#1c1d24;background:#e0e1e6;font-weight:700}.real-main{min-width:0}.real-hero{height:154px;border:1px solid white;border-radius:27px;background:radial-gradient(ellipse at 35% 35%,#dff4ffb8,transparent 60%),radial-gradient(ellipse at 100% 0%,#e1d9ffab,transparent 58%),radial-gradient(ellipse at 100% 100%,#ffdaed7c,transparent 55%),#ffffff8c;display:flex;align-items:center;padding:24px 34px;gap:35px;box-shadow:0 10px 26px #2529360a}.real-date,.real-time{display:flex;flex-direction:column}.real-date b,.real-time b{font-weight:300;letter-spacing:-.06em;line-height:1.1}.real-date b{font-size:65px}.real-time b{font-size:55px;white-space:nowrap}.real-date span,.real-time span{font-size:12px;font-weight:700;letter-spacing:.04em;color:#838997;margin-top:5px}.real-separator{height:66px;width:1px;background:#cbd0d8}.real-project{margin-top:14px;width:195px;height:194px;border-radius:25px;border:1px solid white;background:linear-gradient(135deg,#f3f4f6,#d6d9dc);box-shadow:0 12px 25px #20221f16;display:flex;flex-direction:column;padding:23px}.real-project b{font-size:16px}.real-project small{font-size:10px;color:#818698;margin-top:6px}.real-project strong{font-size:25px;font-weight:600;letter-spacing:.04em;margin-top:17px}.real-project button{border:0;border-radius:50%;background:#e65353;color:white;width:44px;height:44px;margin-top:auto;font-size:19px;cursor:pointer}.real-main h3{font-size:24px;margin:25px 0 18px;letter-spacing:-.04em}.real-pills{display:flex;gap:8px;white-space:nowrap}.real-pills span{font-size:11px;font-weight:700;color:white;background:var(--pc);padding:12px 11px;border-radius:18px;box-shadow:0 7px 16px #1c1d240c}.real-history{border:1px solid white;border-radius:22px;padding:12px 18px;background:#ffffff70;font-size:11px}.real-history>div{padding:10px 0;border-bottom:1px solid #dfe2e7}.real-history>div:last-child{border:0}.real-history em{font-style:normal;color:#858b99}.history-top{display:flex;justify-content:space-between;font-size:13px}.history-top b:last-child{color:#858b99}
+@media(max-width:980px){.real-visual{height:560px}.real-window{transform:scale(.8)}}
+@media(max-width:560px){.real-visual{height:365px;width:100%;transform:none;margin-top:10px;justify-content:flex-start;align-items:flex-start;overflow:hidden}.real-window{transform:scale(.46);transform-origin:top left;margin-left:0}}
+
+/* Timey hero timers — single responsive layout, no conflicting overrides */
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3.5vw,65px)}
+.timer-visual{position:relative;width:100%;max-width:640px;min-width:0;height:auto;aspect-ratio:1/1;isolation:isolate;transform:none;margin:0 auto;overflow:visible}
+.timer-visual::before{content:"";position:absolute;inset:3%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 30% 34%,rgba(164,148,255,.17),transparent 43%),radial-gradient(ellipse at 72% 35%,rgba(118,198,255,.17),transparent 44%),radial-gradient(ellipse at 30% 72%,rgba(255,186,142,.15),transparent 44%),radial-gradient(ellipse at 77% 73%,rgba(255,148,196,.17),transparent 44%);filter:blur(28px)}
+.timer-stage{position:relative;width:100%;height:100%;transform:none}
+.orbit-timer{--tint:#A494FF;--tint-rgb:164,148,255;--angle:0deg;position:absolute;box-sizing:border-box;width:43%;height:auto;aspect-ratio:1/1;padding:clamp(12px,2vw,28px);display:flex;flex-direction:column;align-items:flex-start;overflow:visible;isolation:isolate;border:1px solid rgba(255,255,255,.96);border-radius:clamp(18px,2vw,29px);background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(var(--tint-rgb),.33) 74%,rgba(var(--tint-rgb),.17));box-shadow:0 17px 38px rgba(36,38,53,.09),inset 0 1px 0 rgba(255,255,255,.86);backdrop-filter:blur(16px);color:#1C1D24;transform:rotate(var(--angle)) scale(var(--card-scale,1));transform-origin:center center;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.orbit-timer::before{content:"";position:absolute;inset:-17%;z-index:-2;border-radius:45%;pointer-events:none;background:radial-gradient(ellipse,rgba(var(--tint-rgb),.48),rgba(var(--tint-rgb),.18) 45%,transparent 72%);filter:blur(24px)}
+.orbit-timer::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent 67%)}
+.orbit-timer:hover{transform:rotate(0deg) scale(var(--card-scale,1)) translateY(-7px)}
+.orbit-timer-title{font-weight:650;font-size:clamp(12px,1.35vw,20px);line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+.orbit-timer-sub{font-size:clamp(10px,.95vw,14px);color:#7A7E8C;margin-top:5px}
+.orbit-timer-clock{font-weight:570;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:0;font-size:clamp(19px,2.15vw,34px);margin-top:clamp(12px,1.8vw,27px)}
+.orbit-timer-control{display:grid;place-items:center;flex:none;margin-top:auto;width:clamp(34px,3.7vw,56px);height:clamp(34px,3.7vw,56px);border:0;border-radius:50%;background:var(--tint);color:#fff;font-size:clamp(16px,1.7vw,22px);font-weight:700;box-shadow:0 8px 20px rgba(var(--tint-rgb),.30);cursor:pointer}
+.orbit-design{--tint:#A494FF;--tint-rgb:164,148,255;--angle:-5deg;--card-scale:.7;left:5%;top:7%}
+.orbit-illustration{--tint:#76C6FF;--tint-rgb:118,198,255;--angle:5deg;right:3%;top:6%}
+.orbit-editing{--tint:#FFBA8E;--tint-rgb:255,186,142;--angle:4deg;left:7%;bottom:12%}
+.orbit-personal{--tint:#FF94C4;--tint-rgb:255,148,196;--angle:3deg;--card-scale:.7;right:3%;bottom:12%}
+.timer-deco{position:absolute;z-index:2;width:66px;height:58px;pointer-events:none;transform:rotate(-15deg)}
+.timer-deco i{display:block;position:absolute;width:5px;height:23px;background:var(--accent);border-radius:8px;opacity:.85}
+.timer-deco i:nth-child(1){left:9px;top:26px;transform:rotate(-65deg)}
+.timer-deco i:nth-child(2){left:30px;top:7px;transform:rotate(-30deg)}
+.timer-deco i:nth-child(3){left:52px;top:0;transform:rotate(5deg)}
+.deco-purple{--accent:#A494FF;top:2%;left:6%}
+.deco-blue{--accent:#76C6FF;top:1%;right:0;transform:rotate(45deg)}
+/* Pink strokes fan outward from the outer bottom-right corner */
+.deco-pink{--accent:#FF94C4;bottom:11%;right:-1%;transform:rotate(175deg)}
+.timer-spark{position:absolute;z-index:1;pointer-events:none;font-size:22px;opacity:.55}
+.spark-one{color:#a494ff;top:49%;left:3%}
+.spark-two{color:#ffba8e;bottom:16%;left:54%;font-size:16px}
+@media(max-width:1050px){.hero{grid-template-columns:1fr;gap:20px;padding-top:70px;min-height:0}.timer-visual{width:min(100%,620px);max-width:620px;margin:12px auto 18px;aspect-ratio:1/1;height:auto;transform:none}.timer-stage{transform:none}.orbit-timer{padding:clamp(13px,3vw,27px)}.orbit-timer-title{font-size:clamp(14px,2.7vw,20px)}.orbit-timer-sub{font-size:clamp(10px,1.8vw,14px)}.orbit-timer-clock{font-size:clamp(21px,3.8vw,34px)}.orbit-timer-control{width:clamp(36px,6vw,54px);height:clamp(36px,6vw,54px)}}
+@media(max-width:560px){.shell{padding:22px 20px}.hero{padding-top:58px;gap:10px}.timer-visual{width:100%;max-width:100%;height:auto;aspect-ratio:1/1;transform:none;margin:14px auto 22px}.timer-stage{transform:none}.orbit-timer{width:43%;height:auto;aspect-ratio:1/1;padding:clamp(10px,3.5vw,15px);border-radius:clamp(15px,5vw,22px)}.orbit-timer-title{font-size:clamp(11px,3.15vw,15px)}.orbit-timer-sub{font-size:clamp(9px,2.45vw,12px);margin-top:3px}.orbit-timer-clock{font-size:clamp(16px,4.1vw,22px);margin-top:clamp(7px,2.5vw,12px)}.orbit-timer-control{width:clamp(28px,8vw,40px);height:clamp(28px,8vw,40px);font-size:15px}.orbit-design{left:3%;top:7%}.orbit-illustration{right:2%;top:7%}.orbit-editing{left:5%;bottom:12%}.orbit-personal{right:2%;bottom:12%}.timer-deco{scale:.6}.deco-purple{top:0;left:0}.deco-blue{top:-1%;right:-3%}.deco-pink{right:-4%;bottom:9%;transform:rotate(175deg)}.orbit-timer::before{filter:blur(15px)}}
+@media(max-width:370px){.orbit-timer{padding:9px}.orbit-timer-title{font-size:11px}.orbit-timer-sub{font-size:9px}.orbit-timer-clock{font-size:15px;margin-top:7px}.orbit-timer-control{width:27px;height:27px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.orbit-timer{transition:none}}
+.orbit-timer-control{font-family:inherit}.timer-icon{display:block;width:44%;height:44%;flex:none}
+
+/* SECTION 02 — three independent project cards, no section backdrop */
+.how-section{max-width:1280px;margin:0 auto;padding:105px clamp(8px,3.5vw,56px) 105px}
+.how-heading{max-width:820px;margin:0 auto 63px;text-align:center}
+.how-kicker{font-size:12px;font-weight:700;letter-spacing:.22em;color:#8d91a1}
+.how-heading h2{font-size:clamp(36px,5vw,70px);line-height:1.12;letter-spacing:-.022em;font-weight:680;margin:23px 0 20px}
+.how-heading h2 span{color:#8B90A1}
+.how-heading p{font-size:clamp(16px,1.45vw,19px);line-height:1.65;color:#71788a;max-width:580px;margin:0 auto}
+.how-display{position:relative;display:flex;gap:clamp(12px,2.3vw,32px);justify-content:center;align-items:center;min-height:405px;overflow:visible;background:transparent;border:0}
+.how-timer-card{--how-color:#a494ff;--how-rgb:164,148,255;position:relative;display:flex;flex:0 1 320px;min-width:0;flex-direction:column;align-items:flex-start;width:clamp(200px,27vw,320px);aspect-ratio:1/1;padding:clamp(19px,2.5vw,30px);border-radius:clamp(22px,2.3vw,30px);border:1px solid rgba(255,255,255,.93);background:linear-gradient(140deg,rgba(255,255,255,.78),rgba(var(--how-rgb),.37));box-shadow:0 18px 42px rgba(40,38,80,.09),inset 0 1px 0 white;transition:transform .32s cubic-bezier(.22,1,.36,1);isolation:isolate}
+.how-timer-card::before{content:"";position:absolute;inset:5%;z-index:-1;pointer-events:none;border-radius:40%;background:rgba(var(--how-rgb),.22);filter:blur(46px)}
+.how-card-peach{--how-color:#FFBA8E;--how-rgb:255,186,142;transform:translateY(23px) rotate(-5deg)}
+.how-card-lavender{--how-color:#A494FF;--how-rgb:164,148,255;transform:translateY(-12px) rotate(2deg);z-index:2}
+.how-card-blue{--how-color:#76C6FF;--how-rgb:118,198,255;transform:translateY(32px) rotate(5deg)}
+.how-card-peach:hover{transform:translateY(12px) rotate(-2deg)}
+.how-card-lavender:hover{transform:translateY(-19px) rotate(0)}
+.how-card-blue:hover{transform:translateY(21px) rotate(2deg)}
+.how-card-top{display:flex;flex-direction:column;gap:6px;min-width:0}
+.how-card-top h3{font-size:clamp(16px,1.8vw,22px);letter-spacing:-.035em;font-weight:650;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.how-project-category{color:#7A7E8C;font-size:clamp(11px,1.1vw,14px)}
+.how-big-time{font-size:clamp(22px,2.65vw,35px);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.015em;font-weight:600;margin-top:clamp(22px,3vw,39px)}
+.how-toggle{display:grid;place-items:center;margin-top:auto;width:clamp(42px,4.7vw,59px);height:clamp(42px,4.7vw,59px);border:0;border-radius:50%;background:var(--how-color);color:#fff;cursor:pointer;box-shadow:0 9px 24px rgba(var(--how-rgb),.36);transition:transform .2s ease,background .2s ease}
+.how-toggle:hover{transform:scale(1.06)}.how-toggle:focus-visible{outline:3px solid #1c1d24;outline-offset:4px}
+.how-toggle svg{display:block;width:45%;height:45%}
+.how-toggle.is-running{background:#E05555;box-shadow:0 9px 24px rgba(224,85,85,.26)}
+.how-control-group{position:relative;margin-top:auto;width:max-content}
+.how-control-group .how-toggle{margin-top:0}
+.how-hand-note{position:absolute;z-index:3;pointer-events:none;left:calc(100% + 7px);top:-30px;width:170px;height:126px;color:#777B85;transform:none}
+.how-hand-note svg{display:block;position:absolute;left:0;top:0;width:125px;height:80px;overflow:visible}
+.how-hand-note span{position:absolute;left:91px;top:35px;font-family:"Segoe Print","Comic Sans MS",cursive;font-style:italic;font-weight:700;font-size:21px;line-height:1.05;white-space:normal;transform:rotate(-5deg);text-align:center}
+.how-hand-note .how-hand-note-second{position:static;display:inline-block;margin-left:27px;transform:none;white-space:nowrap}
+.how-accessible-status{text-align:center;color:#9195a4;font-size:12px;margin:21px 0 0}
+@media(max-width:900px){.how-section{padding:65px 5px 80px}.how-display{min-height:310px;gap:12px}.how-heading{margin-bottom:40px}.how-timer-card{width:30%;flex:0 1 30%;padding:clamp(12px,2vw,20px)}.how-big-time{font-size:clamp(17px,2.8vw,26px);margin-top:22px}.how-toggle{width:clamp(34px,5vw,47px);height:clamp(34px,5vw,47px)}.how-hand-note{transform:scale(.7);transform-origin:top left}}
+@media(max-width:600px){.how-section{padding:60px 5px 70px}.how-heading h2{font-size:clamp(36px,9vw,50px)}.how-display{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-height:0;padding:6px 5px 30px}.how-timer-card{width:100%;max-width:260px;flex:none;padding:clamp(13px,4vw,20px);border-radius:22px;justify-self:center}.how-card-peach{grid-column:1;grid-row:1;transform:rotate(-4deg)}.how-card-blue{grid-column:2;grid-row:1;transform:rotate(4deg)}.how-card-lavender{grid-column:1/3;grid-row:2;width:min(65%,260px);transform:rotate(2deg);margin-top:12px}.how-card-top h3{font-size:clamp(13px,3.5vw,19px)}.how-project-category{font-size:clamp(10px,2.6vw,13px)}.how-big-time{font-size:clamp(17px,4.2vw,25px);margin-top:clamp(13px,4vw,24px)}.how-toggle{width:clamp(33px,10vw,48px);height:clamp(33px,10vw,48px)}.how-hand-note{transform:scale(.78);transform-origin:top left;left:calc(100% + 3px);top:-22px}}
+@media(max-width:360px){.how-display{gap:10px}.how-timer-card{padding:11px}.how-card-top h3{font-size:12px}.how-big-time{font-size:15px}.how-toggle{width:32px;height:32px}.how-hand-note{transform:scale(.65);transform-origin:top left;left:calc(100% + 3px);top:-16px}}
+@media(prefers-reduced-motion:reduce){.how-timer-card,.how-toggle{transition:none}}
+
+/* SECTION 03 — project organization, interactive mock workspace */
+.project-section{max-width:1280px;margin:0 auto;padding:105px clamp(8px,3.5vw,56px) 120px}
+.project-intro{position:relative;margin:0 auto 50px;display:flex;align-items:end;gap:20px}
+.project-intro-copy{max-width:770px}
+.project-kicker{font-size:12px;font-weight:700;letter-spacing:.22em;color:#9295a3}
+.project-intro h2{font-size:clamp(38px,5vw,68px);line-height:1.13;letter-spacing:-.022em;font-weight:680;margin:22px 0 20px}
+.project-intro h2 span{color:inherit}
+.project-intro p{max-width:555px;font-size:clamp(16px,1.45vw,19px);line-height:1.65;color:#71788a;margin:0}
+.project-hand-doodle{width:64px;height:70px;flex:none;margin-bottom:-15px;color:#a494ff;opacity:.7;transform:rotate(16deg)}
+.project-hand-doodle svg{display:block;width:100%;height:100%}
+.project-workspace{display:grid;grid-template-columns:minmax(235px,.83fr) minmax(0,1.48fr);gap:20px;align-items:stretch}
+.project-picker,.project-detail{border:1px solid rgba(255,255,255,.98);background:rgba(255,255,255,.53);border-radius:30px;box-shadow:0 16px 45px rgba(42,46,78,.045)}
+.project-picker{padding:28px 17px 24px}
+.project-picker-top{display:flex;justify-content:space-between;align-items:center;padding:0 12px 26px;color:#313444;font-size:18px;font-weight:650}
+.project-picker-count{font-size:12px;color:#9b9eac;background:#f0f0f6;border-radius:99px;padding:6px 10px;letter-spacing:.04em}
+.project-choice{width:100%;text-align:left;display:flex;align-items:center;gap:13px;padding:15px 12px;border:1px solid transparent;border-radius:20px;background:transparent;color:#292c3a;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.project-choice+.project-choice{margin-top:7px}
+.project-choice:hover{background:#f7f7fc;transform:translateX(3px)}
+.project-choice.is-selected{background:#fff;border-color:#eeecfb;box-shadow:0 8px 25px rgba(45,49,71,.055)}
+.project-choice:focus-visible{outline:3px solid #a494ff;outline-offset:2px}
+.project-choice-icon{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:16px;background:color-mix(in srgb,var(--pc) 35%,white);color:#424454;font-size:22px}
+.project-choice-info{display:flex;flex-direction:column;gap:6px;min-width:0}
+.project-choice-info strong{font-size:14px;font-weight:650;line-height:1.3}
+.project-choice-info small{font-size:12px;color:#969baa}
+.project-choice-arrow{margin-left:auto;font-size:17px;color:#b9bcca}
+.project-choice.is-selected .project-choice-arrow{color:#8b7adb}
+.project-picker-hint{margin:29px 12px 0;color:#9b9eab;font-family:"Segoe Print","Comic Sans MS",cursive;font-style:italic;font-size:12px;line-height:1.5}
+.project-detail{position:relative;overflow:hidden;padding:clamp(25px,3.2vw,44px);background:linear-gradient(130deg,rgba(255,255,255,.86),rgba(247,245,255,.68) 80%);box-shadow:0 18px 55px rgba(45,49,71,.08)}
+.project-detail:before{content:"";position:absolute;right:-100px;top:-140px;width:290px;height:290px;border-radius:50%;background:#a494ff25;filter:blur(60px);pointer-events:none}
+.project-detail-header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.project-detail-overline{font-size:11px;letter-spacing:.16em;font-weight:700;color:#9a9eaf}
+.project-detail-pill{padding:7px 12px;border-radius:99px;background:#eeeafa;color:#8272c4;font-size:12px;font-weight:650}
+.project-detail h3{font-size:clamp(28px,3vw,42px);letter-spacing:-.045em;line-height:1.2;margin:18px 0 31px;font-weight:680}
+.project-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.project-metric{display:flex;flex-direction:column;gap:9px;background:rgba(255,255,255,.73);border:1px solid #fff;border-radius:18px;padding:18px 20px}
+.project-metric span{color:#888e9f;font-size:12px}
+.project-metric strong{font-size:clamp(18px,2.1vw,27px);font-weight:670;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.project-tasks-head{display:flex;align-items:center;justify-content:space-between;margin:31px 0 12px;gap:10px;font-size:15px;font-weight:650}
+.project-tasks-head span:last-child{font-size:12px;font-weight:500;color:#999dac}
+.project-task-list{display:flex;flex-direction:column;gap:7px}
+.project-task{display:flex;align-items:center;gap:12px;padding:13px 14px;background:rgba(255,255,255,.65);border-radius:14px;color:#414452;font-size:13px;min-width:0}
+.project-task-check{width:20px;height:20px;border:1.5px solid #cdd0db;border-radius:7px;display:grid;place-items:center;flex:none;font-size:12px;color:white}
+.project-task.is-done .project-task-check{background:#a494ff;border-color:#a494ff}
+.project-task-time{margin-left:auto;color:#a0a4b1;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
+.project-detail-footer{display:flex;align-items:center;gap:8px;color:#999dac;font-size:12px;margin-top:26px}
+.project-footer-dot{width:7px;height:7px;background:#a494ff;border-radius:50%}
+.project-footer-accent{color:#a494ff;font-size:17px}
+.project-demo-footnote{font-size:12px;color:#a2a6b1;text-align:center;margin:20px 0 0}
+@media(max-width:800px){.project-section{padding:65px 6px 85px}.project-intro{margin-bottom:35px}.project-hand-doodle{display:none}.project-workspace{grid-template-columns:1fr;gap:14px}.project-picker{padding:15px}.project-picker-top{padding:6px 10px 14px}.project-picker-hint{display:none}.project-choice{padding:11px}.project-detail{padding:clamp(21px,5vw,36px)}}
+@media(max-width:520px){.project-section{padding:65px 2px 85px}.project-intro h2{font-size:clamp(37px,9vw,49px)}.project-detail h3{margin:16px 0 22px}.project-metric{padding:15px 12px}.project-metric strong{font-size:clamp(16px,4.8vw,22px)}.project-task{padding:13px 10px;gap:9px}.project-task-time{font-size:10px}.project-tasks-head{margin-top:25px}.project-choice-icon{width:45px;height:45px}}
+@media(prefers-reduced-motion:reduce){.project-choice{transition:none}}
+.project-insight{margin-top:29px;padding:21px 22px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.65);border-radius:18px}
+.project-insight-label{font-size:11px;font-weight:700;letter-spacing:.14em;color:#a1a3ae}
+.project-insight-row{display:flex;align-items:center;gap:10px;margin-top:13px}
+.project-insight-row strong{font-weight:670;font-size:19px}
+.project-insight-dot{width:11px;height:11px;flex:none;background:#a494ff;border-radius:50%}
+.project-insight-dot.is-paid{background:#68C59B}
+.project-insight-side{margin-left:auto;color:#999ca9;font-size:12px}
+.project-insight p{margin:16px 0 0;color:#8a8f9e;font-size:13px;line-height:1.55}
+@media(max-width:440px){.project-insight{padding:17px}.project-insight-row{flex-wrap:wrap}.project-insight-side{width:100%;margin-left:21px}}
+
+/* SECTION 04 / statistics */
+.stats-section{max-width:1280px;margin:0 auto;padding:100px clamp(8px,3.5vw,56px) 125px}
+.stats-intro{max-width:800px;margin-bottom:51px}
+.stats-eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;color:#9295a3}
+.stats-intro h2{font-size:clamp(40px,5vw,69px);line-height:1.1;letter-spacing:-.022em;font-weight:680;margin:22px 0 20px}
+.stats-intro h2 span{color:inherit}
+.stats-intro p{max-width:570px;color:#71788a;line-height:1.65;font-size:clamp(16px,1.45vw,19px);margin:0}
+.stats-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(285px,.82fr);gap:20px;align-items:stretch}
+.stats-main,.stats-aside{border:1px solid #fff;border-radius:31px;background:rgba(255,255,255,.66);box-shadow:0 18px 50px rgba(42,46,78,.055)}
+.stats-main{min-width:0;padding:clamp(22px,3vw,40px) clamp(19px,3.2vw,42px) 30px}
+.stats-topline{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.stats-context{display:inline-flex;align-items:center;gap:9px;color:#999dab;font-size:11px;font-weight:700;letter-spacing:.15em}
+.stats-dot{display:block;width:8px;height:8px;border-radius:50%;background:#a494ff}
+.stats-tabs{display:flex;align-items:center;gap:4px;background:#f0f0f6;border-radius:999px;padding:4px;flex:none}
+.stats-tab{border:0;border-radius:999px;padding:9px 14px;color:#959aaa;font-size:12px;background:transparent;cursor:pointer;font-weight:650}
+.stats-tab.is-active{background:#fff;color:#353746;box-shadow:0 2px 8px rgba(42,46,78,.07)}
+.stats-tab:focus-visible{outline:2px solid #a494ff;outline-offset:2px}
+.stats-number-row{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:35px 0 24px}
+.stats-total-label{display:block;color:#9499a7;font-size:13px;margin-bottom:12px}
+.stats-total{font-size:clamp(36px,5vw,65px);font-weight:680;letter-spacing:-.022em;font-variant-numeric:tabular-nums;line-height:1}
+.stats-total span{font-size:.5em;font-weight:550;color:#9a9dad;letter-spacing:-.03em}
+.stats-chart-note{color:#a0a4b1;font-size:12px;white-space:nowrap;padding-bottom:6px}
+.stats-chart-note span{font-size:18px;margin-left:4px;color:#a494ff}
+.stats-bars{height:235px;display:flex;align-items:stretch;justify-content:space-between;gap:clamp(8px,2vw,23px);border-bottom:1px solid #e4e5ed;padding:8px 10px 0;position:relative;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),rgba(220,221,234,.55) 25%);background-size:100% calc(100% - 32px);background-repeat:no-repeat}
+.stats-bar-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;color:#a2a6b2;font-size:12px;font-weight:550}
+.stats-bar{height:calc((100% - 28px)*var(--bar-size)/100);height:var(--bar-size);min-height:2px;width:min(100%,46px);border-radius:11px 11px 4px 4px;background:linear-gradient(180deg,#C2B7FF,#A494FF);position:relative;transition:height .45s cubic-bezier(.22,1,.36,1);cursor:default}
+.stats-bar:hover{background:linear-gradient(180deg,#B0A0FF,#8873ED)}
+.stats-bar-tip{opacity:0;position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);background:#353543;color:white;font-size:10px;white-space:nowrap;padding:7px 9px;border-radius:8px;pointer-events:none}
+.stats-bar:hover .stats-bar-tip{opacity:1}
+.stats-bar-col>span{margin-bottom:-27px}
+.stats-aside{padding:clamp(23px,3vw,38px);display:flex;flex-direction:column;align-items:stretch}
+.stats-aside-top{display:flex;align-items:start;justify-content:space-between;color:#333544;font-size:17px;font-weight:650}
+.stats-asterisk{font-size:25px;color:#ffba8e;line-height:1}
+.stats-ring{width:min(185px,75%);aspect-ratio:1/1;border-radius:50%;margin:29px auto 25px;background:conic-gradient(#a494ff 0 48%,#76c6ff 48% 80%,#ffba8e 80% 100%);display:grid;place-items:center;transform:rotate(-90deg)}
+.stats-ring-inside{width:74%;height:74%;border-radius:50%;background:#fcfbff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(90deg)}
+.stats-ring-inside span{font-size:38px;line-height:1;font-weight:680}
+.stats-ring-inside small{font-size:12px;color:#9da1ae;margin-top:7px}
+.stats-legend{display:flex;flex-direction:column;gap:16px;margin-top:auto}
+.stats-legend>div{display:flex;align-items:center;gap:9px;color:#717788;font-size:13px}
+.stats-legend i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--legend)}
+.stats-legend strong{margin-left:auto;color:#3c3e4b;font-weight:650}
+.stats-aside-bottom{display:block;color:#a0a4ae;font-family:"Segoe Print","Comic Sans MS",cursive;font-size:12px;margin:29px 0 0;line-height:1.45}
+.stats-disclaimer{font-size:12px;color:#a2a6b1;text-align:center;margin:23px 0 0}
+@media(max-width:900px){.stats-section{padding:75px 6px 90px}.stats-layout{grid-template-columns:1fr}.stats-aside{display:grid;grid-template-columns:1fr auto;gap:15px 26px;align-items:center}.stats-aside-top{grid-column:1/-1}.stats-ring{width:170px;margin:0}.stats-legend{gap:15px}.stats-aside-bottom{grid-column:1/-1;margin:0}}
+@media(max-width:560px){.stats-section{padding:65px 0 85px}.stats-intro h2{font-size:clamp(37px,9vw,51px)}.stats-main{padding:22px 15px 33px}.stats-topline{flex-wrap:wrap}.stats-number-row{margin-top:28px}.stats-chart-note{display:none}.stats-bars{height:185px;padding:8px 3px 0;gap:8px}.stats-bar{border-radius:7px 7px 3px 3px}.stats-aside{display:flex}.stats-ring{margin:17px auto;width:170px}.stats-legend{width:100%}.stats-aside-bottom{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.stats-bar{transition:none}}
+
+/* SECTION 06: mobile web-app showcase */
+.mobile-section{scroll-margin-top:22px;max-width:1280px;margin:0 auto;padding:110px clamp(8px,3.5vw,56px) 75px;display:grid;grid-template-columns:minmax(0,1.54fr) minmax(0,1fr);align-items:center;gap:clamp(24px,3.5vw,54px)}
+.mobile-copy{align-self:center}
+.mobile-copy h3{margin:28px 0 0;font-size:18px;line-height:1.4;font-weight:650}
+.mobile-eyebrow{font-size:12px;letter-spacing:.22em;font-weight:700;color:#9295a3}
+.mobile-copy h2{font-size:clamp(39px,4.85vw,68px);line-height:1.12;letter-spacing:-.022em;font-weight:680;margin:25px 0 22px}
+.mobile-copy h2 span{color:inherit}
+.mobile-copy p{max-width:510px;margin:0;color:#71788a;line-height:1.72;font-size:clamp(16px,1.45vw,19px)}
+.install{list-style:none;margin:12px 0 0;padding:0;counter-reset:ios;font-size:16px}
+.install li{position:relative;counter-increment:ios;padding:16px 0 16px 48px;line-height:1.45;border-top:1px solid #29293920}
+.install li::before{position:absolute;left:0;top:10px;content:counter(ios);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--stitch-lens);box-shadow:var(--stitch-lens-shadow);font-weight:600;color:#564297}
+.install svg{vertical-align:middle;color:#564297}
+@media(min-width:951px){.mobile-art{grid-column:1;grid-row:1}}
+@media(max-width:950px){.install{font-size:16px}.install li{padding-left:48px}}
+/* Both devices use one composition, scaled to the available column width. */
+.mobile-art{
+  position:relative;isolation:isolate;container-type:inline-size;
+  width:100%;max-width:740px;min-width:0;aspect-ratio:1.5;margin:auto;
+}
+.macbook{position:absolute;top:4%;left:0;width:88%;transform:perspective(1600px) rotateY(-9deg) rotateX(3deg) rotateZ(-2deg)}
+.macbook-lid{
+  position:relative;margin:auto;width:87%;padding:1.65% 1.65% 2.75%;
+  border-radius:3.6% 3.6% 1% 1% / 5.4% 5.4% 1.6% 1.6%;
+  background:linear-gradient(140deg,#27282b,#0c0c0d 35%,#141415 90%);
+  box-shadow:0 0 0 1px #414146,0 0 0 2px #d7d6d4,2px 0 0 2px #858485,0 12px 28px -7px #34324b33;
+}
+.macbook-lid img{display:block;width:100%;height:auto;border-radius:1.8% 1.8% .4% .4% / 3% 3% .6% .6%}
+.macbook-lid::before{
+  content:"";position:absolute;left:44.5%;top:2.45%;width:11%;height:3.7%;
+  background:radial-gradient(circle at center,#35475b 0 3%,#11121a 4% 7%,#080809 8%);border-radius:0 0 .65cqw .65cqw
+}
+.macbook-lid::after{content:"";position:absolute;inset:auto 4% 0;height:2%;background:linear-gradient(90deg,#353537,#141415 10% 90%,#282829)}
+.macbook-base{
+  position:relative;margin-top:-.55%;height:2.5cqw;border-radius:.4cqw .4cqw 2.8cqw 2.8cqw / .3cqw .3cqw 2.2cqw 2.2cqw;
+  background:linear-gradient(#fff9,transparent 24% 61%,#39373a66 96%),
+    linear-gradient(90deg,#73747a,#fbfbfe 2%,#acadb2 5%,#dbdce0 14%,#f1f0f1 45%,#c9cacf 75%,#a0a1a7 95%,#fefeff 98%,#777779);
+  box-shadow:inset 0 1px 0 #fffe,inset 0 -1px 1px #4c4a4b90,0 .8cqw 1.2cqw -.6cqw #26252f69
+}
+.macbook-base::before{content:"";position:absolute;left:42%;width:16%;height:44%;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#aaa9ac,#79797e 7%,#b9b9bd 18% 82%,#89898e 93%,#d9d9db);box-shadow:inset 0 -1px 1px #fff8}
+.macbook::before{content:"";position:absolute;bottom:-4%;left:5%;width:92%;height:8%;border-radius:50%;background:#30294548;filter:blur(1.6cqw)}
+.phone-position{position:absolute;right:0;bottom:1%;width:26%;height:81.23%;display:grid;place-content:center}
+.mobile-art-glow{position:absolute;z-index:-1;filter:blur(48px);border-radius:50%;pointer-events:none}
+.mobile-art-glow-a{width:360px;height:390px;background:rgba(164,148,255,.21);top:16%;left:10%}
+.mobile-art-glow-b{width:270px;height:270px;background:rgba(118,198,255,.24);bottom:6%;right:3%}
+.mobile-star{position:absolute;color:#a494ff;pointer-events:none}
+.mobile-star-one{font-size:35px;top:2%;right:6%}
+.mobile-star-two{font-size:24px;bottom:3%;left:12%;color:#ffba8e}
+/* The display and the left titanium rail meet at the front edge. */
+.iphone{
+  --yaw:28deg;--roll:6deg;--pitch:-5deg;--device-scale:.49;
+  width:302px;height:629px;position:relative;flex:none;transform-style:preserve-3d;
+  scale:var(--device-scale);transform:perspective(1480px) rotateZ(var(--roll)) rotateX(var(--pitch)) rotateY(var(--yaw));
+  transition:transform .6s cubic-bezier(.22,1,.36,1)
+}
+.iphone-face{
+  position:absolute;inset:0;padding:11px;border-radius:52px;
+  background:linear-gradient(90deg,#666462,#fcf8ee 1%,transparent 1.6% 98.4%,#fffaf4 99%,#5b5957),
+    linear-gradient(165deg,#fffdf6,#aca9a6 8%,#696968 18%,#dedbd6 28%,#777675 48%,#e2e0df 80%,#878481 95%,#edece9);
+  box-shadow:inset 0 0 0 1px #666460,inset 0 0 0 2px #ffffff8c
+}
+.iphone-face::before{content:"";position:absolute;inset:3px;border-radius:49px;background:#090909;box-shadow:0 0 0 1px #323130,inset 1px 1px 1px #848381,inset -1px -1px 1px #565553}
+.iphone-face::after{content:"";position:absolute;top:5px;left:42%;width:16%;height:2px;background:#000;border-radius:100%;box-shadow:0 1px 0 #292928}
+.iphone-back,.iphone-core{position:absolute;inset:0;border-radius:52px;background:linear-gradient(#84817e,#f5f3ec 1%,#c8c4bd 3%,#716f6b 5%,#999690 8% 92%,#716f6b 96%,#ddd8d1 99%,#514e4c);transform:translateZ(var(--depth,-32px))}
+.iphone-core{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 92%,5% 92%,5% 8%,0 8%)}
+.iphone-back{box-shadow:inset 0 0 0 2px #585552,-4px 10px 18px -8px #16132447,-16px 38px 58px -13px #30284659}
+.iphone-rail{
+  position:absolute;top:50px;bottom:50px;left:-.5px;width:33px;
+  transform-origin:left center;transform:rotateY(-90deg) translateX(-100%);
+  background:linear-gradient(90deg,#595653,#e9e6df 6%,#99958f 14%,transparent 23% 76%,#ffffff45 87%,#ffffffb3 95%,#7c7973),
+    linear-gradient(#a39f99,#aaa69f 9%,#8a8781 24%,#cbc9c4 45%,#8a8681 81%,#a39f99);
+  box-shadow:inset 0 1px #a39f99,inset 0 -1px #a39f99
+}
+.iphone-rail::before,.iphone-rail::after{content:"";position:absolute;inset:21px 0 auto;height:5px;background:#5b585682;box-shadow:0 1px #fffa}
+.iphone-rail::after{inset:auto 0 21px}
+.side-key{position:absolute;left:10px;width:12px;border-radius:8px;background:linear-gradient(90deg,#9d9994,#dcd8d3 70%,#f5f1eb);box-shadow:inset 1px 1px 1px white,inset -1px -1px 1px #77726a,0 0 0 1px #524d49,3px 2px 0 #524d49,4px 3px 5px #352d2666}
+.action-key{top:55px;height:25px}.volume-up{top:108px;height:49px}.volume-down{top:171px;height:49px}
+
+.iphone-display{position:relative;overflow:hidden;border-radius:41px;height:100%;background:linear-gradient(110deg,#fcf8f8,#f9f6f6 48%,#fdfafa) top/100% 44px no-repeat,#eee9e7;box-shadow:0 0 0 1px #000}
+.iphone-display img{display:block;width:100%;height:auto}
+.iphone-display::after{content:"";position:absolute;bottom:5px;left:33%;width:34%;height:3.5px;border-radius:10px;background:#101010}
+.ios-status{position:relative;display:flex;height:42px;align-items:center;justify-content:space-between;padding:0 22px 3px 34px;color:#080808;font:700 12px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.ios-status svg{width:51px;height:10px}
+.island{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:89px;height:26px;background:#030303;border-radius:20px}
+.island::after{content:"";position:absolute;top:7px;right:8px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 58% 35%,#4f577a 2%,#20253b 16%,#0b0b11 37%,#18171b 52%,#050505 68%);box-shadow:0 0 1px #303030}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.iphone:hover{--yaw:21deg;--roll:3deg;--pitch:-2deg}}
+@media(prefers-reduced-motion:reduce){.iphone{transition:none}}
+@media(max-width:600px){.iphone{--device-scale:.36;--roll:5deg}}
+@supports (width:1cqw) and (transform:scale(tan(atan2(1px, 1px)))){
+  .iphone{--device-scale:tan(atan2(26cqw,302px))}
+}
+/* SECTION 07: final personal invitation */
+.closing-section{max-width:1190px;min-height:560px;margin:25px auto 45px;border-radius:44px;background:#e9e7f4;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:95px 30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.closing-haze{position:absolute;z-index:-1;border-radius:50%;filter:blur(45px);pointer-events:none}
+.closing-haze-purple{width:550px;height:440px;background:#c6bcff;top:-240px;left:-130px;opacity:.63}
+.closing-haze-peach{width:490px;height:410px;background:#ffdbca;right:-130px;top:35px;opacity:.69}
+.closing-haze-blue{width:450px;height:400px;background:#c8e7ff;left:20%;bottom:-300px;opacity:.7}
+.closing-content{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;max-width:800px}
+.closing-eyebrow{font-size:12px;font-weight:720;letter-spacing:.22em;color:#8b89a3}
+.closing-content h2{font-size:clamp(52px,7vw,98px);line-height:1.04;letter-spacing:-.072em;font-weight:690;margin:24px 0 22px}
+.closing-content h2 span{color:inherit}
+.closing-content p{font-size:clamp(16px,1.5vw,20px);color:#73758d;line-height:1.65;margin:0 0 34px}
+.closing-cta{display:inline-flex;align-items:center;justify-content:center;gap:25px;background:#1c1d24;border-radius:999px;color:#fff;padding:20px 29px;font-size:16px;font-weight:650;box-shadow:0 12px 32px rgba(28,29,36,.18);transition:transform .2s ease}
+.closing-cta:hover{transform:translateY(-4px)}
+.closing-cta span{font-size:22px}
+.closing-subnote{font:500 15px/1.2 "Timey Hand Note",cursive;color:#86859b;margin-top:20px;transform:rotate(-3deg)}
+.closing-deco{position:absolute;color:#a494ff}
+.closing-deco-left{top:26%;left:12%;font-size:35px;transform:rotate(-15deg)}
+.closing-deco-right{bottom:18%;right:12%;font-size:49px;color:#ffba8e}
+.landing-footer{max-width:1190px;margin:0 auto;padding:15px 10px 45px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#999cac;font-size:12px}
+.landing-footer-brand{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:-2px;color:#1c1d24}
+.landing-footer>a:last-child{color:#717688;font-weight:640}
+@media(max-width:950px){.mobile-section{grid-template-columns:minmax(0,1fr);gap:0;padding-top:75px}.mobile-copy{display:contents}.mobile-copy p{max-width:620px}.mobile-art{grid-row:3;margin-block:32px 10px}.mobile-instructions{max-width:620px}.mobile-demo-note{grid-column:1}.closing-section{margin-left:0;margin-right:0}}
+@media(max-width:560px){.mobile-section{padding:70px 0 65px}.mobile-copy h2{font-size:clamp(39px,9vw,54px)}.mobile-copy p{font-size:16px}.closing-section{min-height:510px;border-radius:31px;padding:75px 20px}.closing-content h2{font-size:clamp(49px,11vw,68px)}.closing-content p{font-size:16px}.closing-deco-left{left:5%;top:17%;font-size:24px}.closing-deco-right{right:7%;bottom:12%;font-size:27px}.landing-footer{flex-wrap:wrap;padding:10px 3px 35px}.landing-footer span{order:3;width:100%}}
+@media(max-width:375px){.closing-section{padding:68px 13px}}
+@media(prefers-reduced-motion:reduce){.closing-cta{transition:none}}
+
+.landing-footer-brand{display:block;width:68px;font-size:initial;letter-spacing:normal;line-height:0;transform:none}
+.landing-footer-brand svg{width:100%;height:auto;color:#1c1d24;display:block}
+
+@media(max-width:1100px){.mobile-star-one{right:2%}.mobile-star-two{left:1%}}
+@media(max-width:430px){.mobile-star{display:none}}
+@media(max-width:375px){.shell .mobile-copy h2{font-size:29px}}
+
+
+
+/* Updated concise navigation: also visible at mobile breakpoints. */
+header .site-main-nav{display:flex;gap:28px;align-items:center}
+header .site-main-nav a{transition:color .2s ease}
+header .site-main-nav a:hover{color:#1c1d24}
+html{scroll-behavior:smooth}
+#preview{scroll-margin-top:115px}
+@media(max-width:980px){header .site-main-nav{display:flex;gap:18px}}
+@media(max-width:640px){header{gap:10px;flex-wrap:wrap}header .site-main-nav{width:100%;order:3;justify-content:center;gap:32px;padding:12px 0 0;font-size:13px}header>.btn{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.landing-footer{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:start;gap:28px;padding:28px 10px 60px;border-top:1px solid rgba(120,126,148,.14)}
+.footer-identity p{color:#999cac;font-size:12px;margin:16px 0 0;line-height:1.5}
+.footer-links{display:flex!important;flex-direction:column;align-items:flex-start;gap:12px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#62697b;font-size:13px}
+.footer-links a:hover,.footer-end a:hover{color:#22242f}
+.footer-end{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:13px;color:#a2a5b1;font-size:12px}
+.footer-end a{font-weight:650;color:#717688}
+@media(max-width:700px){.landing-footer{grid-template-columns:1fr 1fr;gap:28px 14px}.footer-end{grid-column:1/-1;align-items:flex-start;text-align:left}.footer-links{width:auto!important;order:initial!important;justify-content:flex-start!important;padding:0!important}}
+
+/* Small editorial story link replaces the top navigation. */
+.header-story-link{display:inline-flex;align-items:center;gap:8px;margin:0 auto 0 15px;color:#8581a0;font-family:"Segoe Print","Comic Sans MS",cursive;font-size:13px;font-weight:600;white-space:nowrap;transform:rotate(-3deg);transition:color .2s ease,transform .2s ease}
+.header-story-link:hover{color:#6551bd;transform:rotate(0deg)}
+.header-story-link:focus-visible{outline:2px solid #a494ff;outline-offset:6px;border-radius:6px}
+.header-story-link .story-scribble{display:block;flex:none;width:31px;height:25px;transform:rotate(6deg);color:#a494ff}
+.header-story-link .story-link-star{font-size:16px;line-height:1;color:#ffba8e;margin-left:2px;transform:rotate(15deg)}
+@media(max-width:980px){header .header-story-link{display:inline-flex;margin-left:4px;font-size:12px;gap:5px}}
+@media(max-width:640px){header .header-story-link{order:3;width:100%;justify-content:center;margin:8px 0 0;padding:5px 0 0;transform:none;font-size:13px}header .header-story-link:hover{transform:none}}
+@media(max-width:390px){header .header-story-link{font-size:12px}}
+
+/* Sticky glass header: page content scrolls underneath it. */
+header{position:sticky;top:0;z-index:1000;padding:14px 20px;margin:-14px -20px 0;background:rgba(243,244,248,.87);border:1px solid rgba(255,255,255,.72);border-top:0;border-radius:0 0 20px 20px;box-shadow:0 9px 26px rgba(40,42,68,.055);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25)}
+@media(max-width:640px){header{padding:11px 14px;margin:-11px -14px 0;border-radius:0 0 16px 16px}}
+
+/* Reveal glass header only once the visitor starts scrolling. */
+header{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .24s ease,border-color .24s ease,box-shadow .24s ease,backdrop-filter .24s ease}
+header.is-scrolled{background:rgba(243,244,248,.87);border-color:rgba(255,255,255,.72);border-top-color:transparent;box-shadow:0 9px 26px rgba(40,42,68,.055);-webkit-backdrop-filter:blur(22px) saturate(1.25);backdrop-filter:blur(22px) saturate(1.25)}
+.project-insight-label,.project-insight-side,.project-insight p{color:var(--caption)}
+.cta-note{margin:12px 0 0;color:var(--caption);font-size:13px;line-height:1.5}
+.footer-story-link{display:inline-flex;align-items:center;gap:4px}
+
+.footer-story-link .story-link-star{color:#ffba8e}
+header .site-main-nav a{display:inline-flex;align-items:center;min-height:44px}
+.detail-heading,.detail-dates,.detail-metrics,.stat-summary{display:flex;gap:12px}
+.detail-heading{border-left:8px solid var(--client);padding-left:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.project-detail .detail-heading h3{font-size:24px;margin:0 0 4px}
+.detail-status,.project-detail small,.stat-summary small,#chart-period-caption{font-size:13px;color:var(--caption)}
+.detail-metrics,.detail-dates{margin:24px 0}
+.detail-metrics>div,.stat-summary>div,.detail-note{background:var(--stitch-inner);border:.5px solid var(--stitch-light-edge);box-shadow:var(--stitch-inner-shadow);padding:16px;border-radius:16px}
+.detail-metrics>div,.detail-dates>div,.stat-summary>div{flex:1;min-width:0}
+.detail-metrics b,.detail-dates b,.stat-summary b{display:block;margin-top:8px;font-variant-numeric:tabular-nums}
+.detail-note{margin:8px 0 0;font-size:14px}
+.stat-summary{margin:16px 0}.stat-summary b{font-size:clamp(17px,2vw,26px)}
+.stats-main .stats-aside-top{margin-bottom:24px}
+.stats-main .stats-bar,.stats-main .stats-bar:hover{background:linear-gradient(to top,#aea2f1 0 48%,white 48% 49%,#8bc6ec 49% 80%,white 80% 81%,#efb794 81% 100%)}
+@media(max-width:600px){.detail-metrics{flex-direction:column;gap:8px}.stat-summary{display:grid;grid-template-columns:1fr 1fr}.stat-summary>div:last-child{grid-column:1/-1}}
+</style>
+<link rel="stylesheet" href="/liquid-glass.css"><style>
+.project-workspace{display:grid;grid-template-columns:minmax(160px,1fr) minmax(380px,2.2fr) minmax(160px,1fr);grid-template-areas:"site detail video" "site detail brand";gap:16px;align-items:center}
+.project-workspace .project-picker{display:contents}
+.project-choice[data-project=site]{grid-area:site}
+.project-choice[data-project=video]{grid-area:video}
+.project-choice[data-project=brand]{grid-area:brand}
+.project-workspace .project-detail{grid-area:detail;padding:24px;min-width:0}
+.project-workspace .project-detail-overline{margin-bottom:16px}
+.project-workspace .detail-metrics{flex-wrap:wrap}
+.project-workspace .detail-metrics>div{min-width:96px}
+.project-workspace .project-choice{aspect-ratio:1.4;align-content:start;align-items:start;grid-template-rows:auto 1fr auto;gap:8px;margin:0;min-width:0;font:inherit}
+.project-workspace .project-choice-info{border:0;position:relative;padding-left:16px;gap:1px}
+.project-workspace .project-choice-info::before{content:"";position:absolute;inset:1px auto 1px 0;width:9px;border-radius:4px;background:var(--marker)}
+.project-workspace [data-project=site]{--marker:#6751e8}
+.project-workspace [data-project=video]{--marker:#f49151}
+.project-workspace [data-project=brand]{--marker:#539ac3}
+.project-workspace .project-time{justify-self:start;font-size:clamp(22px,2.2vw,32px);font-weight:700;letter-spacing:-.04em}
+.project-workspace .project-price{border-radius:12px;padding:8px 12px;background:var(--stitch-lens);box-shadow:var(--stitch-inner-shadow)}
+@media(max-width:900px){.project-workspace{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"site video brand" "detail detail detail";gap:8px}.project-workspace .project-choice{height:100%;aspect-ratio:auto;padding:12px;min-height:132px}.project-workspace .project-choice-info strong{font-size:14px}.project-workspace .project-time{font-size:20px}}
+@media(max-width:520px){.project-workspace{display:flex;flex-direction:column;align-items:stretch}.project-workspace .project-picker{display:flex;overflow-x:auto;gap:8px;background:none;border:0;box-shadow:none;padding:4px;scroll-snap-type:x proximity}.project-workspace .project-choice{flex:0 0 47%;scroll-snap-align:center}.project-workspace .project-detail{padding:16px}}
+
+.project-section{max-width:960px;padding-block:64px}
+.project-intro{margin-bottom:32px}
+.project-workspace{display:flex;flex-direction:column;align-items:center;gap:12px}
+.project-workspace .project-picker{display:flex;width:min(100%,600px);align-items:center;justify-content:center;gap:0;padding:12px 8px 8px;background:none;border:0;box-shadow:none;overflow:visible}
+.project-workspace .project-choice{position:relative;width:34%;flex:0 1 196px;min-height:112px;aspect-ratio:auto;height:auto;padding:14px;gap:6px;transform-origin:50% 90%;transition:transform .2s ease,box-shadow .2s ease}
+.project-workspace .project-choice:first-child{transform:rotate(-5deg) translateY(5px)}
+.project-workspace .project-choice:last-child{transform:rotate(5deg) translateY(5px)}
+.project-workspace .project-choice+.project-choice{margin-left:-6px}
+.project-workspace .project-choice:is(.is-selected,:focus-visible){z-index:2;transform:translateY(-6px);box-shadow:var(--stitch-lens-shadow);border-color:var(--marker)}
+.project-workspace .project-detail{width:min(100%,580px);padding:20px;border-radius:24px}
+.project-workspace .project-detail-overline{margin-bottom:10px}
+.project-workspace .detail-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:16px 0 12px}
+.project-workspace .detail-metrics>div{padding:12px}
+.project-extra summary{font-size:13px;color:var(--caption);cursor:pointer;padding:8px 0}
+.project-extra .detail-dates{margin:8px 0 16px}
+@media(max-width:520px){
+.project-section{padding-block:44px}.project-intro{margin-bottom:16px}
+.project-workspace .project-picker{padding:8px 0;gap:4px}
+.project-workspace .project-choice{width:auto;flex:1 1 0;min-height:100px;padding:8px;border-radius:14px}
+.project-workspace .project-choice+.project-choice{margin-left:0}
+.project-workspace .project-choice-info{padding-left:7px}.project-workspace .project-choice-info::before{width:3px}
+.project-workspace .project-choice-info strong{font-size:12px;overflow-wrap:anywhere}
+.project-workspace .project-choice-info small,.project-workspace .project-price{font-size:10px}
+.project-workspace .project-price{padding:4px 6px}.project-workspace .project-time{font-size:16px}
+.project-workspace .project-detail{padding:16px}.project-workspace .detail-heading h3{font-size:20px}
+.project-workspace .detail-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.project-workspace .detail-metrics>div{min-width:0;padding:8px}.project-workspace .detail-metrics small{font-size:11px}.project-workspace .detail-metrics b{font-size:14px}
+}
+.project-workspace .project-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,780px);gap:16px;padding:8px 0;overflow:visible}
+.project-workspace .project-choice:nth-child(n){width:100%;height:100%;aspect-ratio:1.4;margin:0;padding:16px;min-height:120px;transform:none;border-radius:24px;transition:transform .2s ease,box-shadow .2s ease}
+.project-workspace [data-project=motion]{--client:#aea2f1;--client-end:#c8bdf1;--marker:#6751e8}
+.project-workspace [data-project=poster]{--client:#9be2ca;--client-end:#b4edda;--marker:#29ad86}
+.project-workspace [data-project=shop]{--client:#efb794;--client-end:#f5cdb4;--marker:#f49151}
+@media(hover:hover){.project-workspace .project-choice:nth-child(n):hover{transform:translateY(-6px);box-shadow:var(--stitch-lens-shadow)}}
+.project-workspace .project-choice:nth-child(n):focus-visible{transform:translateY(-6px)}
+@media(hover:none){.project-workspace .project-choice:nth-child(n)[aria-pressed=true]{transform:translateY(-6px);box-shadow:var(--stitch-lens-shadow)}}
+@media(max-width:600px){.project-workspace .project-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project-workspace .project-choice:nth-child(n){padding:12px;min-height:112px;border-radius:16px}}
+
+.timey-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:780px;margin:auto}
+.timey-project-grid article{display:grid;grid-template-rows:1fr auto 1fr;gap:4px;min-width:0;min-height:158px;padding:16px;border-radius:28px;background:linear-gradient(145deg,rgb(255 255 255/.82),color-mix(in srgb,var(--a) 44%,rgb(255 255 255/.70)) 58%,color-mix(in srgb,var(--b) 40%,rgb(255 255 255/.54)));border:.5px solid rgb(255 255 255/.75);box-shadow:0 16px 36px -12px color-mix(in srgb,var(--a) 11%,transparent),0 4px 12px -4px #1414180a,inset 0 .5px 0 #fffd;transition:transform .2s ease}
+@media(hover:hover){.timey-project-grid article:hover{transform:translateY(-4px)}}
+.r59-project-head,.r59-project-footer,.r59-status-icons{display:flex;align-items:center;gap:4px}
+.r59-project-head{align-items:start;justify-content:space-between}
+.r59-project-identity{position:relative;min-width:0;padding-left:16px}
+.r59-project-identity:before{content:"";position:absolute;inset:2px auto 2px 0;width:10px;border-radius:4px;background:var(--client-marker,hsl(from var(--a) h clamp(0,calc(s * 1.6),100) clamp(48,l,65)))}
+.r59-project-identity h3{font:700 17px/21px inherit;font-family:inherit;font-size:17px;line-height:21px;letter-spacing:-.01em;margin:0;overflow-wrap:anywhere}
+.r59-project-identity small{font-size:13px;color:#404453}
+.r59-menu-btn{display:grid;place-items:center;flex:none;width:26px;height:32px;background:transparent;border:0;color:inherit;cursor:pointer;padding:0}
+.r59-menu-btn svg,.r59-status-icons svg{width:20px;height:20px}
+.r59-time-value{font-size:clamp(24px,3vw,32px);line-height:1.05;letter-spacing:-.015em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r59-project-footer{align-self:end;flex-wrap:wrap}
+.r59-price-pill,.r59-status-icons span{border:1px solid #fff;background:#fffc;box-shadow:0 4px 12px #1c1d240c;border-radius:12px}
+.r59-price-pill{padding:8px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.r59-status-icons{margin-left:auto}.r59-status-icons span:not([hidden]){width:29px;height:29px;display:grid;place-items:center}
+.project-demo-menu{position:fixed;inset:auto;margin:0;background:#fffcfa;color:#202127;border:1px solid #ddd;border-radius:14px;padding:4px;box-shadow:0 8px 24px #2222}
+.project-demo-menu button{display:block;width:100%;min-height:40px;padding:8px 16px;font:inherit;color:inherit;text-align:left;border:0;background:transparent;cursor:pointer}.project-demo-menu button:hover{background:#eee;border-radius:10px}
+@media(max-width:660px){.timey-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.timey-project-grid article{padding:12px;border-radius:20px;min-height:148px}.r59-project-identity h3{font-size:15px}.r59-project-identity{padding-left:12px}.r59-project-identity:before{width:7px}.r59-price-pill{padding:6px 8px}}
+
+.timey-project-grid{display:block;width:min(100vw,1360px);max-width:none;margin-inline:calc(50% - min(50vw,680px));overflow:clip}
+.project-ribbon{overflow:clip;padding-block:8px}
+.ribbon-track,.ribbon-set{display:flex;width:max-content}
+.ribbon-track{animation:project-drift 100s linear infinite}
+.project-ribbon:first-child .ribbon-track{animation-direction:reverse}
+.ribbon-set{gap:16px;padding-right:16px}
+.ribbon-set article{width:clamp(184px,17vw,248px);flex:none}
+@keyframes project-drift{to{transform:translateX(-50%)}}
+.project-ribbon:focus-within .ribbon-track,.project-ribbon:has(:popover-open) .ribbon-track{animation-play-state:paused}
+@media(hover:hover){.project-ribbon:hover .ribbon-track{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.project-ribbon{overflow-x:auto}.ribbon-track{animation:none}.ribbon-set+.ribbon-set{display:none}}
+
+/* Shared editorial measure; project ribbons fade just outside the content. */
+.shell{max-width:1328px;padding-inline:clamp(20px,5vw,64px)}
+.shell :is(.hero,.project-section,.stats-section,.mobile-section,.closing-section,.landing-footer){width:100%;max-width:none;margin-inline:0}
+.shell :is(.project-section,.stats-section,.mobile-section,.landing-footer){padding-inline:0}
+.shell .mobile-copy p{color:#55565f}
+.shell .hero h1,.shell .closing-content h2{font-size:clamp(38px,4.4vw,60px);line-height:1.04;letter-spacing:-.024em;margin-block:16px}
+.shell :is(.project-intro,.stats-intro,.mobile-copy) h2{font-size:clamp(32px,3.6vw,48px);line-height:1.1;text-wrap:balance;margin-block:16px 12px}
+.shell :is(.desc,.project-intro p,.stats-intro p,.mobile-copy>p,.closing-content p){font-size:clamp(15px,1.3vw,17px);line-height:1.45;letter-spacing:.005em;text-wrap:pretty}
+.nav-toggle{display:none}
+.timey-project-grid{--fade:clamp(20px,5vw,80px);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
+@media(max-width:640px){
+header .nav-toggle{display:grid;place-items:center;order:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--stitch-light-edge);background:var(--stitch-lens);color:var(--stitch-ink);cursor:pointer}
+header .site-main-nav{display:none}
+header .nav-toggle[aria-expanded=true]+nav{display:flex;position:absolute;top:100%;right:0;width:max-content;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px;background:#faf9f8;border-radius:16px;box-shadow:var(--stitch-glass-shadow)}
+}
+</style><style>.hero .actions{flex-wrap:wrap;row-gap:12px}.hero .actions .hero-demo-hint{flex:0 0 100%;margin:0;color:#4a4d59;font-size:14px;line-height:1.45}.hero .actions .hero-demo-btn{color:#25262c;background:rgba(255,255,255,.64);border:1px solid rgba(28,29,36,.14);box-shadow:none}.hero .actions .hero-demo-btn:hover{color:#17181c;background:#fff;border-color:rgba(28,29,36,.22)}.hero .actions .hero-demo-btn:focus-visible{outline:2px solid #25262c;outline-offset:3px}</style>
+<style>
+.social-links{display:inline-flex;align-items:center;gap:2px;flex:none}
+header .header-actions a.social-link,.footer-links a.social-link{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:50%;color:#55565f}
+.social-link svg{display:block}
+.header-actions{display:flex;align-items:center;gap:8px;flex:none}
+@media(max-width:640px){header .header-actions{order:1;gap:4px;margin-left:auto}header .header-actions>.btn{padding:12px 15px;font-size:12px}}
+@media(max-width:400px){header{gap:6px}header .brand .logo-svg{width:66px}header .header-actions>.btn{padding-inline:11px}}
+@media(max-width:360px){header .header-actions{gap:2px}header .header-actions>.btn{padding-inline:9px}}
+header .header-actions a.social-link:hover,.footer-links a.social-link:hover{color:#1c1d24;background:#1c1d240a}
+.social-link:focus-visible{outline:2px solid #6551bd;outline-offset:-2px}
+</style><style>
+.shell :is(.hero h1,.closing-content h2,.mobile-instructions summary){text-wrap:balance}
+.shell :is(.hero-demo-hint,.mobile-instructions li,.footer-intro p,.closing-subnote){text-wrap:pretty}
+#stats-heading span,#closing-heading span{white-space:nowrap}
+@media(max-width:350px){.shell .stats-intro h2{font-size:29px}}
+@media(min-width:1250px){.shell .closing-content h2{font-size:clamp(53px,4.3vw,59px)}}
+</style>
+<style id="soft-minimal-accents">
+/* Selective accents from the Soft Minimal design, keeping the current landing layout. */
+body .hero .actions .hero-demo-btn,
+body .orbit-timer-control,
+body .orbit-timer-control[aria-pressed="true"],
+body .stats-tab.is-active {
+  background:linear-gradient(150deg,#fff,#faf9f7);
+  color:#232326;
+  box-shadow:0 5px 12px -4px #46352638,inset 0 1px 2px white;
+}
+body .hero .actions .hero-demo-btn:hover {background:#fff;color:#17181c}
+body .orbit-timer-control:hover {background:#fff}
+body .closing-section {
+  background:linear-gradient(128deg,#e4deda,#fffdfa 33%,#f2efeb 52%,#faf9f7 65%,#e6e1dd);
+  box-shadow:0 18px 36px -16px #493c3533,0 4px 9px -5px #43362919,inset 0 1px 1px #fff;
+}
+.closing-section::before {
+  content:"";position:absolute;pointer-events:none;inset:0;margin:auto;width:88%;
+  aspect-ratio:1;height:auto;max-height:none;border-radius:50%;opacity:.65;
+  background:repeating-conic-gradient(#554c463f 0deg .55deg,transparent .55deg 4deg);
+  mask:radial-gradient(closest-side,transparent 92%,black 92.4% 99%,transparent 99.4%);
+}
+body .closing-haze {opacity:.24;filter:blur(75px) saturate(.45)}
+.closing-deco {filter:saturate(.42)}
+body .closing-content h2,body .closing-content h2 span {color:#222225;-webkit-text-fill-color:#222225;text-shadow:none}
+body .closing-cta {background:linear-gradient(#363538,#212124);color:#fff;box-shadow:0 7px 15px -6px #29222166,inset 0 1px 1px #ffffff50}
+</style>
+<style id="responsive-hero-and-closing">
+/* Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face {
+  font-family:"Timey Hand Note"; font-weight:500; font-style:normal; font-display:swap;
+  src:url(data:font/woff2;base64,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) format("woff2");
+}
+.closing-deco-right {display:block;width:.82em;height:.82em}
+.landing-asterisk {display:inline-block;width:.82em;height:.82em;vertical-align:middle}
+@media(min-width:1051px){
+  .hero {
+    grid-template-areas:". visual" "intro visual" "actions visual" ". visual";
+    grid-template-rows:1fr auto auto 1fr;
+    row-gap:0;
+  }
+  .hero>.copy {grid-area:intro}
+  .hero>.copy .desc {margin-bottom:0}
+  .hero>.timer-visual {grid-area:visual}
+  .hero>.actions {grid-area:actions;position:relative;z-index:2}
+}
+@media(max-width:1050px){
+  .hero>.actions {margin-top:0}
+  .hero>.timer-visual {margin-block:0}
+}
+@media(max-width:600px){
+  .closing-section::before {
+    inset:50% auto auto 50%;
+    margin:0;
+    width:max(390px,132%);
+    transform:translate(-50%,-50%);
+  }
+}
+</style>
+<style>
+@media(max-width:600px){.desktop-copy-break{display:none}}
+</style>
+<style>.lang-switch{font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:36px;flex:none}.lang-switch:hover{text-decoration:underline}@media(max-width:380px){.header-actions .lang-switch{min-width:26px;font-size:12px}}</style></head>
+<body><div class="shell"><header><a class="brand" href="#" aria-label="Timey"><svg class="logo-svg" viewBox="0 0 1460.66 663.74" fill="currentColor" aria-hidden="true"><path d="M230.93,89.28c-2.49-1.8-44.76,7.84-51.18,9.27-36.88,8.21-85.86,18.88-118.39,37.5-15.41,8.82-27.02,25.58-46.29,17.64-20.47-8.43-17.82-32.6-5.52-47.45,34.07-41.13,123.22-60.16,174.2-70.62C275.56,16.79,375.6,4.71,469.33,1.41c27.57-.97,70.25-3.92,96.41,3.45,32.05,9.02,28.76,51.95-3.63,55.33-16.18,1.69-38.53-1.22-55.89-.92-2.85.05-5.27,1.03-7.91,1.09-53.8,1.28-118.02,3.92-170.64,14.24-14.05,2.75-20.43,6.79-27.95,19.02-10.98,17.85-21.34,42.01-30.67,61.25-62.05,127.92-115.02,258.86-157.87,394.61-8.63,17.38-28.38,24.64-44.88,12.54-18.28-13.41-10.68-39.13-6.4-57.8,10.5-45.83,29.4-95.49,46.33-139.49,36.23-94.14,79.71-185.3,124.69-275.43Z"/><path d="M367.63,144.49c16.41-1.87,36.47,8.34,38.19,26.2,2.78,29.02-30.91,54.53-57.25,39.25-31.16-18.08-12.14-61.89,19.07-65.45Z"/><path d="M1446.26,526.34c-46.83-8.44-97.78-15.02-152.6-19.73,35.23-70.44,61.22-151,81.3-223.33,4.38-15.79,16.79-55.22,15.17-69.54-2.49-22.03-33.96-34.61-50.4-18.63-10.28,9.99-25.24,40.22-34.03,53.9-28.63,44.61-72.27,113.73-118.42,140.36-7.62,4.39-21.9,13.25-25.22.39-8.77-33.9,32.81-109.84,44.77-143.68,3.16-8.95,5.15-13.95,1.39-23.32-6.78-16.88-32.88-28.22-48.78-17.05-18.73,13.15-37.75,72.12-47.57,94.3-6.69,15.11-19.85,33.65-30.05,46.88-27.97,36.29-93.78,99.79-143.71,89.91-21.23-4.2-27-24.82-24.59-43.86h17.49c31.07,0,88.79-43.91,108.95-66.91,28.82-32.88,51.95-87.44,1.36-113.27-72.08-36.82-148.92,49.48-174.24,109.29-5.54,13.1-8.13,27.69-13.13,39.82-6.19,15.01-49.31,59.64-64.03,66.86-6.69,3.27-10.55,3.56-10.34-5.27.41-17.76,11.89-49.5,17.99-67,8.03-22.99,32.54-72.91,29.89-94.77-3.32-27.42-41.79-40.32-65.29-33.52-19.84,5.75-45.02,33.49-59.04,48.88-20.67,22.7-38.81,47.66-59.95,69.94.81-12.74,6.76-25.52,10.01-37.94,6.44-24.56,13.76-50.68-12.18-66.77-38.28-23.73-69.8,16.9-93.78,41.77-24.75,25.66-47.31,53.62-73.43,77.93,1.33-13.77,6.9-27.79,11.52-40.92,6.95-19.78,18.17-41.66,23.73-61.19,4.52-15.89.45-28.91-14.34-37.18-33.72-18.85-47.71,16.92-58.37,41.42-11.81,27.13-18.01,53.34-34.48,78.42-8.78,13.35-20.17,28.2-30.5,40.44-17.04,20.2-37.54,41.52-61.16,53.77-3.06.29-4.21-6-4.21-8.23.03-23.02,18.84-68.36,28.39-90.49,7.49-17.35,18.54-35.73,24.96-52.98,6.77-18.2-2.93-34.95-20.8-41.11-23.58-8.13-33.49,8.94-43.82,26.47-17.1,29.04-31.05,67.54-39.73,100.15-8.7,32.71-22.85,82.03,14.39,102.33,42.84,23.35,87.5-20.82,113.43-50.49,4.6-5.27,9.29-13.32,14.04-17.94.96-.94,1.28-1.92,2.98-1.51-1.74,12.74-4.04,26.62-3.03,39.49,2.37,30.35,32.5,44.48,56.47,24.41,29.19-24.45,56.28-67.81,82.96-96.89,11.5-12.53,24.83-25.27,38-35.94,1.11.34.37,2.31.24,3.23-4.46,30.31-28.78,101.62,10.55,117.84,26.41,10.9,43.6-11.75,59.18-29.16,22.63-25.29,42.85-53.01,65.93-77.94,2.09-2.26,31.12-32.74,32.48-30.96-4.23,18.56-11.19,36.38-15.49,54.93-7.27,31.38-16.69,79.37,19.81,96.11,32.35,14.82,64.8-6.31,89.11-26.19,2.85-2.34,15.55-15.49,17.96-14.94,27.9,69.65,106.07,60.49,161.13,30.12,32.18-17.75,58.93-43.55,82.79-71.09,2.73,18.83,6.92,36.14,23.15,47.77,39.85,28.55,93.3-14.65,122.27-41.27,12.21-11.22,23.97-26.17,36.46-36.48,1.13-.93,1.62-2.42,3.5-1.99-12.97,52.03-32.36,101.8-58.65,147.81-57.46-3.13-118.6-4.41-183.16-3.8-124.61,1.17-262.26,9.29-409.1,24.15-249.87,25.29-442.6,61.86-444.52,62.22-9.49,1.82-15.72,10.99-13.9,20.48,1.6,8.38,8.93,14.22,17.17,14.22,1.08,0,2.19-.1,3.3-.32,1.9-.36,193.12-36.64,441.48-61.77,161.28-16.33,370.49-30.15,567.52-21.1-9.76,14.42-20.27,28.4-31.56,41.88-10.6,12.68-39.08,39.35-44.67,52.25-7.93,18.29,6.32,33.5,24.66,33.72,37.73.47,89.45-69.18,108.47-98.45,5.25-8.08,10.33-16.42,15.24-24.97,57.05,4.44,112.39,11.09,164.47,20.48,9.51,1.7,18.61-4.61,20.33-14.12,1.71-9.51-4.61-18.61-14.12-20.33ZM938.09,321.11c12.2-19.71,32.58-44.2,52.08-56.84,28.92-18.74,24.71,6.7,13.72,24.7-17.51,28.67-50.82,52.95-81.36,66.01-2.22-2.98,12.84-29.48,15.56-33.87Z"/></svg></a><div class="header-actions"><a class="lang-switch" href="/" hreflang="ru" lang="ru" aria-label="Russian version">RU</a><span class="social-links"><a class="social-link" href="https://t.me/timeyby" aria-label="Telegram" title="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M21.8 3.4 2.7 10.8c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.8 5.6c.2.7.1 1 1 1 .6 0 .9-.3 1.2-.6l2.4-2.3 4.9 3.6c.9.5 1.6.3 1.8-.8l3.2-15.4c.3-1.4-.5-2-1.9-1.5ZM8.7 13.5 19.8 6.6c.6-.4 1.1-.2.7.2l-9.2 8.3-.4 3.8-2.2-5.4Z" fill-rule="evenodd"/></svg></a><a class="social-link" href="https://www.instagram.com/timey.by?fqnt=MTQzNG1sNmwzMGNsbA==" aria-label="Instagram" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></a></span><a class="btn" href="https://app.timey.by/">Try Timey →</a></div></header>
+<main class="hero"><div class="copy"><h1>Your time matters.</h1><p class="desc">A time tracker for freelancers and small studios. Track time spent designing, coding or editing, and see what an hour of your work actually earns.</p></div>
+<div class="visual timer-visual" id="preview"><div class="timer-stage"><span class="timer-deco deco-purple" aria-hidden="true"><i></i><i></i><i></i></span><span class="timer-deco deco-blue" aria-hidden="true"><i></i><i></i><i></i></span><span class="timer-deco deco-pink" aria-hidden="true"><i></i><i></i><i></i></span><span class="timer-spark spark-one" aria-hidden="true">✦</span><span class="timer-spark spark-two" aria-hidden="true"><svg class="landing-asterisk" aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span><article class="orbit-timer orbit-design" aria-label="Website design, 02:14:27"><div class="orbit-timer-title">Website design</div><div class="orbit-timer-sub">Personal</div><div class="orbit-timer-clock" data-seconds="8067">02:14:27</div><button class="orbit-timer-control" type="button" aria-label="Resume timer for Website design" aria-pressed="false"><svg class="timer-icon timer-icon-play" viewBox="0 0 24 24" width="23" height="23" fill="none" aria-hidden="true"><path d="M8 5.8a1 1 0 0 1 1.5-.86l10 6.2a1 1 0 0 1 0 1.72l-10 6.2A1 1 0 0 1 8 18.2V5.8Z" fill="currentColor"/></svg></button></article><article class="orbit-timer orbit-illustration" aria-label="Illustration, 01:36:12"><div class="orbit-timer-title">Illustration</div><div class="orbit-timer-sub">Characters</div><div class="orbit-timer-clock" data-seconds="5772">01:36:12</div><button class="orbit-timer-control" type="button" aria-label="Resume timer for Illustration" aria-pressed="false"><svg class="timer-icon timer-icon-play" viewBox="0 0 24 24" width="23" height="23" fill="none" aria-hidden="true"><path d="M8 5.8a1 1 0 0 1 1.5-.86l10 6.2a1 1 0 0 1 0 1.72l-10 6.2A1 1 0 0 1 8 18.2V5.8Z" fill="currentColor"/></svg></button></article><article class="orbit-timer orbit-editing" aria-label="Video editing, 00:52:18"><div class="orbit-timer-title">Video editing</div><div class="orbit-timer-sub">YouTube</div><div class="orbit-timer-clock" data-seconds="3138">00:52:18</div><button class="orbit-timer-control" type="button" aria-label="Resume timer for Video editing" aria-pressed="false"><svg class="timer-icon timer-icon-play" viewBox="0 0 24 24" width="23" height="23" fill="none" aria-hidden="true"><path d="M8 5.8a1 1 0 0 1 1.5-.86l10 6.2a1 1 0 0 1 0 1.72l-10 6.2A1 1 0 0 1 8 18.2V5.8Z" fill="currentColor"/></svg></button></article><article class="orbit-timer orbit-personal" aria-label="Personal, 00:40:31"><div class="orbit-timer-title">Personal</div><div class="orbit-timer-sub">Learning</div><div class="orbit-timer-clock" data-seconds="2431">00:40:31</div><button class="orbit-timer-control" type="button" aria-label="Resume timer for Personal" aria-pressed="false"><svg class="timer-icon timer-icon-play" viewBox="0 0 24 24" width="23" height="23" fill="none" aria-hidden="true"><path d="M8 5.8a1 1 0 0 1 1.5-.86l10 6.2a1 1 0 0 1 0 1.72l-10 6.2A1 1 0 0 1 8 18.2V5.8Z" fill="currentColor"/></svg></button></article></div></div>
+<div class="actions"><a class="btn" href="https://app.timey.by/">Try Timey →</a><a class="btn hero-demo-btn" href="/demo/" aria-describedby="hero-demo-hint">Demo</a><p id="hero-demo-hint" class="hero-demo-hint">Explore projects, timers and statistics in the demo. No sign-up needed.</p></div></main>
+<section class="project-section" id="projects" aria-labelledby="project-heading">
+  <div class="project-intro"><div class="project-intro-copy"><h2 id="project-heading">Everything <span>at your fingertips.</span></h2><p>For fixed-price projects, see your effective hourly rate.<br class="desktop-copy-break"> For hourly work, see how much to charge your client.</p></div><span class="project-hand-doodle" aria-hidden="true"><svg viewBox="0 0 68 70" fill="none"><path d="M11 10c20 3 42 24 37 45M35 43l13 13 10-16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="timey-project-grid"><div class="project-ribbon"><div class="ribbon-track"><div class="ribbon-set"><article data-demo-id="0" class="r59-project-card" style="--a:#d1d0ff;--b:#eabaf5">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Portfolio site</h3><small>Forma Studio</small></div><button class="r59-menu-btn" popovertarget="pm-0-0-0" aria-label="Project menu: Portfolio site"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">20 h</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">1 200 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-0-0" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="1" class="r59-project-card" style="--a:#ffc6a9;--b:#efc785">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Video edit</h3><small>YouTube</small></div><button class="r59-menu-btn" popovertarget="pm-0-0-1" aria-label="Project menu: Video edit"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">7 h 30 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">600 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-0-1" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="2" class="r59-project-card" style="--a:#a2eaca;--b:#7ce1e6;--client-marker:#72bfa2">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Brand identity</h3><small>Personal</small></div><button class="r59-menu-btn" popovertarget="pm-0-0-2" aria-label="Project menu: Brand identity"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">26 h 15 m</strong>
+<div class="r59-project-footer"><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span></div></div>
+<div popover id="pm-0-0-2" class="project-demo-menu"><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="3" class="r59-project-card" style="--a:#d1d0ff;--b:#eabaf5">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Channel intro</h3><small>Forma Studio</small></div><button class="r59-menu-btn" popovertarget="pm-0-0-3" aria-label="Project menu: Channel intro"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">5 h 40 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">340 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-0-3" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="4" class="r59-project-card" style="--a:#a2eaca;--b:#7ce1e6;--client-marker:#72bfa2">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Concert poster</h3><small>Personal</small></div><button class="r59-menu-btn" popovertarget="pm-0-0-4" aria-label="Project menu: Concert poster"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">2 h 15 m</strong>
+<div class="r59-project-footer"><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span></div></div>
+<div popover id="pm-0-0-4" class="project-demo-menu"><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="5" class="r59-project-card" style="--a:#99e4ff;--b:#aacfff">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Online store</h3><small>Line Studio</small></div><button class="r59-menu-btn" popovertarget="pm-0-0-5" aria-label="Project menu: Online store"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">12 h</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">960 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-0-5" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="6" class="r59-project-card" style="--a:#ffc1e4;--b:#ffb5b4">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Film credits</h3><small>Frame</small></div><button class="r59-menu-btn" popovertarget="pm-0-0-6" aria-label="Project menu: Film credits"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">4 h 12 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">210 $</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-0-6" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="7" class="r59-project-card" style="--a:#99e4ff;--b:#aacfff">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>App icons</h3><small>Line Studio</small></div><button class="r59-menu-btn" popovertarget="pm-0-0-7" aria-label="Project menu: App icons"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">1 h 30 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">75 €</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-0-7" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="8" class="r59-project-card" style="--a:#ffc1e4;--b:#ffb5b4">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Logo animation</h3><small>Frame</small></div><button class="r59-menu-btn" popovertarget="pm-0-0-8" aria-label="Project menu: Logo animation"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">0 s</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">150 $</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-0-8" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article></div><div class="ribbon-set"><article data-demo-id="0" class="r59-project-card" style="--a:#d1d0ff;--b:#eabaf5">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Portfolio site</h3><small>Forma Studio</small></div><button class="r59-menu-btn" popovertarget="pm-0-1-0" aria-label="Project menu: Portfolio site"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">20 h</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">1 200 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-1-0" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="1" class="r59-project-card" style="--a:#ffc6a9;--b:#efc785">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Video edit</h3><small>YouTube</small></div><button class="r59-menu-btn" popovertarget="pm-0-1-1" aria-label="Project menu: Video edit"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">7 h 30 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">600 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-1-1" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="2" class="r59-project-card" style="--a:#a2eaca;--b:#7ce1e6;--client-marker:#72bfa2">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Brand identity</h3><small>Personal</small></div><button class="r59-menu-btn" popovertarget="pm-0-1-2" aria-label="Project menu: Brand identity"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">26 h 15 m</strong>
+<div class="r59-project-footer"><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span></div></div>
+<div popover id="pm-0-1-2" class="project-demo-menu"><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="3" class="r59-project-card" style="--a:#d1d0ff;--b:#eabaf5">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Channel intro</h3><small>Forma Studio</small></div><button class="r59-menu-btn" popovertarget="pm-0-1-3" aria-label="Project menu: Channel intro"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">5 h 40 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">340 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-1-3" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="4" class="r59-project-card" style="--a:#a2eaca;--b:#7ce1e6;--client-marker:#72bfa2">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Concert poster</h3><small>Personal</small></div><button class="r59-menu-btn" popovertarget="pm-0-1-4" aria-label="Project menu: Concert poster"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">2 h 15 m</strong>
+<div class="r59-project-footer"><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span></div></div>
+<div popover id="pm-0-1-4" class="project-demo-menu"><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="5" class="r59-project-card" style="--a:#99e4ff;--b:#aacfff">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Online store</h3><small>Line Studio</small></div><button class="r59-menu-btn" popovertarget="pm-0-1-5" aria-label="Project menu: Online store"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">12 h</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">960 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-1-5" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="6" class="r59-project-card" style="--a:#ffc1e4;--b:#ffb5b4">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Film credits</h3><small>Frame</small></div><button class="r59-menu-btn" popovertarget="pm-0-1-6" aria-label="Project menu: Film credits"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">4 h 12 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">210 $</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-1-6" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="7" class="r59-project-card" style="--a:#99e4ff;--b:#aacfff">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>App icons</h3><small>Line Studio</small></div><button class="r59-menu-btn" popovertarget="pm-0-1-7" aria-label="Project menu: App icons"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">1 h 30 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">75 €</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-1-7" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="8" class="r59-project-card" style="--a:#ffc1e4;--b:#ffb5b4">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Logo animation</h3><small>Frame</small></div><button class="r59-menu-btn" popovertarget="pm-0-1-8" aria-label="Project menu: Logo animation"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">0 s</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">150 $</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-0-1-8" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article></div></div></div><div class="project-ribbon"><div class="ribbon-track"><div class="ribbon-set"><article data-demo-id="5" class="r59-project-card" style="--a:#99e4ff;--b:#aacfff">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Online store</h3><small>Line Studio</small></div><button class="r59-menu-btn" popovertarget="pm-1-0-5" aria-label="Project menu: Online store"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">12 h</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">960 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-0-5" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="7" class="r59-project-card" style="--a:#99e4ff;--b:#aacfff">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>App icons</h3><small>Line Studio</small></div><button class="r59-menu-btn" popovertarget="pm-1-0-7" aria-label="Project menu: App icons"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">1 h 30 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">75 €</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-0-7" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="2" class="r59-project-card" style="--a:#a2eaca;--b:#7ce1e6;--client-marker:#72bfa2">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Brand identity</h3><small>Personal</small></div><button class="r59-menu-btn" popovertarget="pm-1-0-2" aria-label="Project menu: Brand identity"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">26 h 15 m</strong>
+<div class="r59-project-footer"><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span></div></div>
+<div popover id="pm-1-0-2" class="project-demo-menu"><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="8" class="r59-project-card" style="--a:#ffc1e4;--b:#ffb5b4">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Logo animation</h3><small>Frame</small></div><button class="r59-menu-btn" popovertarget="pm-1-0-8" aria-label="Project menu: Logo animation"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">0 s</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">150 $</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-0-8" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="3" class="r59-project-card" style="--a:#d1d0ff;--b:#eabaf5">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Channel intro</h3><small>Forma Studio</small></div><button class="r59-menu-btn" popovertarget="pm-1-0-3" aria-label="Project menu: Channel intro"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">5 h 40 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">340 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-0-3" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="1" class="r59-project-card" style="--a:#ffc6a9;--b:#efc785">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Video edit</h3><small>YouTube</small></div><button class="r59-menu-btn" popovertarget="pm-1-0-1" aria-label="Project menu: Video edit"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">7 h 30 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">600 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-0-1" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="6" class="r59-project-card" style="--a:#ffc1e4;--b:#ffb5b4">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Film credits</h3><small>Frame</small></div><button class="r59-menu-btn" popovertarget="pm-1-0-6" aria-label="Project menu: Film credits"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">4 h 12 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">210 $</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-0-6" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="4" class="r59-project-card" style="--a:#a2eaca;--b:#7ce1e6;--client-marker:#72bfa2">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Concert poster</h3><small>Personal</small></div><button class="r59-menu-btn" popovertarget="pm-1-0-4" aria-label="Project menu: Concert poster"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">2 h 15 m</strong>
+<div class="r59-project-footer"><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span></div></div>
+<div popover id="pm-1-0-4" class="project-demo-menu"><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="0" class="r59-project-card" style="--a:#d1d0ff;--b:#eabaf5">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Portfolio site</h3><small>Forma Studio</small></div><button class="r59-menu-btn" popovertarget="pm-1-0-0" aria-label="Project menu: Portfolio site"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">20 h</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">1 200 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-0-0" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="true">Completed</button></div></article></div><div class="ribbon-set"><article data-demo-id="5" class="r59-project-card" style="--a:#99e4ff;--b:#aacfff">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Online store</h3><small>Line Studio</small></div><button class="r59-menu-btn" popovertarget="pm-1-1-5" aria-label="Project menu: Online store"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">12 h</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">960 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-1-5" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="7" class="r59-project-card" style="--a:#99e4ff;--b:#aacfff">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>App icons</h3><small>Line Studio</small></div><button class="r59-menu-btn" popovertarget="pm-1-1-7" aria-label="Project menu: App icons"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">1 h 30 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">75 €</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-1-7" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="2" class="r59-project-card" style="--a:#a2eaca;--b:#7ce1e6;--client-marker:#72bfa2">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Brand identity</h3><small>Personal</small></div><button class="r59-menu-btn" popovertarget="pm-1-1-2" aria-label="Project menu: Brand identity"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">26 h 15 m</strong>
+<div class="r59-project-footer"><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span></div></div>
+<div popover id="pm-1-1-2" class="project-demo-menu"><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="8" class="r59-project-card" style="--a:#ffc1e4;--b:#ffb5b4">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Logo animation</h3><small>Frame</small></div><button class="r59-menu-btn" popovertarget="pm-1-1-8" aria-label="Project menu: Logo animation"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">0 s</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">150 $</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-1-8" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="3" class="r59-project-card" style="--a:#d1d0ff;--b:#eabaf5">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Channel intro</h3><small>Forma Studio</small></div><button class="r59-menu-btn" popovertarget="pm-1-1-3" aria-label="Project menu: Channel intro"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">5 h 40 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">340 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-1-3" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="1" class="r59-project-card" style="--a:#ffc6a9;--b:#efc785">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Video edit</h3><small>YouTube</small></div><button class="r59-menu-btn" popovertarget="pm-1-1-1" aria-label="Project menu: Video edit"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">7 h 30 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">600 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-1-1" class="project-demo-menu"><button data-state="paid" aria-pressed="false">Unpaid</button><button data-state="done" aria-pressed="false">In progress</button></div></article><article data-demo-id="6" class="r59-project-card" style="--a:#ffc1e4;--b:#ffb5b4">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Film credits</h3><small>Frame</small></div><button class="r59-menu-btn" popovertarget="pm-1-1-6" aria-label="Project menu: Film credits"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">4 h 12 m</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">210 $</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-1-6" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="4" class="r59-project-card" style="--a:#a2eaca;--b:#7ce1e6;--client-marker:#72bfa2">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Concert poster</h3><small>Personal</small></div><button class="r59-menu-btn" popovertarget="pm-1-1-4" aria-label="Project menu: Concert poster"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">2 h 15 m</strong>
+<div class="r59-project-footer"><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span></div></div>
+<div popover id="pm-1-1-4" class="project-demo-menu"><button data-state="done" aria-pressed="true">Completed</button></div></article><article data-demo-id="0" class="r59-project-card" style="--a:#d1d0ff;--b:#eabaf5">
+<div class="r59-project-head"><div class="r59-project-identity"><h3>Portfolio site</h3><small>Forma Studio</small></div><button class="r59-menu-btn" popovertarget="pm-1-1-0" aria-label="Project menu: Portfolio site"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+<strong class="r59-time-value">20 h</strong>
+<div class="r59-project-footer"><span class="r59-price-pill">1 200 Br</span><div class="r59-status-icons"><span data-icon="done" title="Completed" aria-label="Completed" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m5.5 12.2 4.3 4.3 8.8-9.2"/></svg></span><span data-icon="paid" title="Paid" aria-label="Paid" ><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13.9 9.2c-.6-.7-1.4-1-2.3-1-1.5 0-2.5.8-2.5 1.9 0 2.7 5.6.8 5.6 3.5 0 1.1-1.1 2-2.6 2-1 0-2-.5-2.8-1.3M12 7.2v9.6"/></svg></span></div></div>
+<div popover id="pm-1-1-0" class="project-demo-menu"><button data-state="paid" aria-pressed="true">Paid</button><button data-state="done" aria-pressed="true">Completed</button></div></article></div></div></div></div>
+</section>
+<section class="stats-section" id="statistics" aria-labelledby="stats-heading">
+  <div class="stats-intro"><div><h2 id="stats-heading">See your work <span>from a new angle.</span></h2><p>Not just how much time has passed, but where it went.<br class="desktop-copy-break"> Statistics help you understand your working rhythm.</p></div></div>
+      <div class="stats-topline"><span class="stats-context"><span class="stats-dot"></span> Statistics</span><div class="stats-tabs" role="group" aria-label="Statistics period"><button type="button" class="stats-tab is-active" data-period="week" aria-pressed="true">Week</button><button type="button" class="stats-tab" data-period="month" aria-pressed="false">Month</button></div></div>
+  <div class="stat-summary"><div><small>Active projects</small><b>3</b></div><div><small id="stats-total-label">This week</small><b id="stats-total">32 h 45 min</b></div><div><small>Top project</small><b>Website design</b></div></div>
+  <div class="stats-layout"><div class="stats-main"><div class="stats-aside-top">Working time <small id="chart-period-caption">By day</small></div>
+      <div class="stats-bars" id="stats-bars" role="img" aria-label="Sample daily time breakdown">
+        <div class="stats-bar-col"><div class="stats-bar" style="--bar-size:64%"><span class="stats-bar-tip">5 h 20 min</span></div><span>Mon</span></div>
+        <div class="stats-bar-col"><div class="stats-bar" style="--bar-size:78%"><span class="stats-bar-tip">6 h 30 min</span></div><span>Tue</span></div>
+        <div class="stats-bar-col"><div class="stats-bar" style="--bar-size:52%"><span class="stats-bar-tip">4 h 20 min</span></div><span>Wed</span></div>
+        <div class="stats-bar-col"><div class="stats-bar" style="--bar-size:95%"><span class="stats-bar-tip">7 h 55 min</span></div><span>Thu</span></div>
+        <div class="stats-bar-col"><div class="stats-bar" style="--bar-size:73%"><span class="stats-bar-tip">6 h 5 min</span></div><span>Fri</span></div>
+        <div class="stats-bar-col"><div class="stats-bar" style="--bar-size:31%"><span class="stats-bar-tip">2 h 35 min</span></div><span>Sat</span></div>
+        <div class="stats-bar-col"><div class="stats-bar" style="--bar-size:0%"><span class="stats-bar-tip">0 h</span></div><span>Sun</span></div>
+      </div>
+    </div>
+    <div class="stats-aside">
+      <div class="stats-aside-top"><span>Time by project</span><span class="stats-asterisk" aria-hidden="true"><svg class="landing-asterisk" aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span></div>
+      <div class="stats-ring" role="img" aria-label="Sample breakdown across three projects"><div class="stats-ring-inside"><span>3</span><small>projects</small></div></div>
+      <div class="stats-legend"><div><i style="--legend:#A494FF"></i><span>Website design</span><strong>48%</strong></div><div><i style="--legend:#76C6FF"></i><span>Illustration</span><strong>32%</strong></div><div><i style="--legend:#FFBA8E"></i><span>Video editing</span><strong>20%</strong></div></div>
+      
+    </div>
+  </div>
+</section>
+<section class="mobile-section" id="mobile" aria-labelledby="mobile-heading">
+  <div class="mobile-copy">
+    <h2 id="mobile-heading">On your computer and phone</h2>
+    <p>Start a timer on your computer and keep track from your phone. Just open Timey in your browser and sign in to the same account on both devices.</p>
+    <div class="mobile-instructions">
+      <h3>How to add Timey to your iPhone Home Screen</h3>
+      <ol class="install">
+        <li>Open Timey in Safari.</li>
+        <li>Tap Share <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v13h16V9h-3"/></svg></li>
+        <li>Choose Add to Home Screen, then Add.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="mobile-art">
+    <span class="mobile-art-glow mobile-art-glow-a" aria-hidden="true"></span><span class="mobile-art-glow mobile-art-glow-b" aria-hidden="true"></span>
+    <span class="mobile-star mobile-star-one" aria-hidden="true"><svg class="landing-asterisk" aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span><span class="mobile-star mobile-star-two" aria-hidden="true">✦</span>
+    <div class="macbook">
+      <div class="macbook-lid">
+        <img src="/timey-desktop.jpg" alt="Timey on a MacBook showing project timers and daily totals" width="1440" height="900" loading="lazy">
+      </div>
+      <div class="macbook-base"></div>
+    </div>
+    <div class="phone-position">
+      <div class="iphone" role="img" aria-label="Timey on an iPhone showing the daily total, four timers and queued projects">
+        <div class="iphone-back"></div>
+        <i class="iphone-core" style="--depth:-28px"></i>
+        <i class="iphone-core" style="--depth:-24px"></i>
+        <i class="iphone-core" style="--depth:-20px"></i>
+        <i class="iphone-core" style="--depth:-16px"></i>
+        <i class="iphone-core" style="--depth:-12px"></i>
+        <i class="iphone-core" style="--depth:-8px"></i>
+        <i class="iphone-core" style="--depth:-4px"></i>
+        <div class="iphone-rail">
+          <i class="side-key action-key"></i><i class="side-key volume-up"></i><i class="side-key volume-down"></i>
+        </div>
+        <div class="iphone-face">
+          <div class="iphone-display">
+            <div class="ios-status" aria-hidden="true">
+              <span>9:41</span><i class="island"></i>
+              <svg viewBox="0 0 72 14" fill="currentColor">
+                <rect y="8" width="3.4" height="5" rx="1"/><rect x="4.7" y="6" width="3.4" height="7" rx="1"/><rect x="9.4" y="3.5" width="3.4" height="9.5" rx="1"/><rect x="14.1" y="1" width="3.4" height="12" rx="1"/>
+                <path d="M22 4Q30.5-3 39 4L37 6Q30.5 1 24 6ZM25 7Q30.5 2.7 36 7L34 9Q30.5 6.3 27 9ZM28 10Q30.5 8 33 10L30.5 13Z"/>
+                <rect x="44" y="1" width="24" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".45"/><rect x="45.7" y="2.7" width="20.6" height="8.6" rx="2"/><path opacity=".55" d="M69.5 5q3 2 0 4Z"/>
+              </svg>
+            </div>
+            <img src="/timey-mobile.jpg" alt="" width="786" height="1554" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="closing-section" id="start" aria-labelledby="closing-heading">
+  <div class="closing-haze closing-haze-purple" aria-hidden="true"></div><div class="closing-haze closing-haze-peach" aria-hidden="true"></div><div class="closing-haze closing-haze-blue" aria-hidden="true"></div>
+  <div class="closing-content"><h2 id="closing-heading">It's time <span>to give it a try.</span></h2><p>Think less about the hours. Focus more on what you do.</p><a class="closing-cta" href="https://app.timey.by/">Try Timey <span aria-hidden="true">↗</span></a><span class="closing-subnote">Meet Timey</span></div>
+  <span class="closing-deco closing-deco-left" aria-hidden="true">✦</span><svg class="closing-deco closing-deco-right" aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
+</section>
+<footer class="landing-footer"><div class="footer-identity"><a href="#" class="landing-footer-brand" aria-label="Timey — back to top"><svg class="logo-svg" viewBox="0 0 1460.66 663.74" fill="currentColor" aria-hidden="true"><path d="M230.93,89.28c-2.49-1.8-44.76,7.84-51.18,9.27-36.88,8.21-85.86,18.88-118.39,37.5-15.41,8.82-27.02,25.58-46.29,17.64-20.47-8.43-17.82-32.6-5.52-47.45,34.07-41.13,123.22-60.16,174.2-70.62C275.56,16.79,375.6,4.71,469.33,1.41c27.57-.97,70.25-3.92,96.41,3.45,32.05,9.02,28.76,51.95-3.63,55.33-16.18,1.69-38.53-1.22-55.89-.92-2.85.05-5.27,1.03-7.91,1.09-53.8,1.28-118.02,3.92-170.64,14.24-14.05,2.75-20.43,6.79-27.95,19.02-10.98,17.85-21.34,42.01-30.67,61.25-62.05,127.92-115.02,258.86-157.87,394.61-8.63,17.38-28.38,24.64-44.88,12.54-18.28-13.41-10.68-39.13-6.4-57.8,10.5-45.83,29.4-95.49,46.33-139.49,36.23-94.14,79.71-185.3,124.69-275.43Z"/><path d="M367.63,144.49c16.41-1.87,36.47,8.34,38.19,26.2,2.78,29.02-30.91,54.53-57.25,39.25-31.16-18.08-12.14-61.89,19.07-65.45Z"/><path d="M1446.26,526.34c-46.83-8.44-97.78-15.02-152.6-19.73,35.23-70.44,61.22-151,81.3-223.33,4.38-15.79,16.79-55.22,15.17-69.54-2.49-22.03-33.96-34.61-50.4-18.63-10.28,9.99-25.24,40.22-34.03,53.9-28.63,44.61-72.27,113.73-118.42,140.36-7.62,4.39-21.9,13.25-25.22.39-8.77-33.9,32.81-109.84,44.77-143.68,3.16-8.95,5.15-13.95,1.39-23.32-6.78-16.88-32.88-28.22-48.78-17.05-18.73,13.15-37.75,72.12-47.57,94.3-6.69,15.11-19.85,33.65-30.05,46.88-27.97,36.29-93.78,99.79-143.71,89.91-21.23-4.2-27-24.82-24.59-43.86h17.49c31.07,0,88.79-43.91,108.95-66.91,28.82-32.88,51.95-87.44,1.36-113.27-72.08-36.82-148.92,49.48-174.24,109.29-5.54,13.1-8.13,27.69-13.13,39.82-6.19,15.01-49.31,59.64-64.03,66.86-6.69,3.27-10.55,3.56-10.34-5.27.41-17.76,11.89-49.5,17.99-67,8.03-22.99,32.54-72.91,29.89-94.77-3.32-27.42-41.79-40.32-65.29-33.52-19.84,5.75-45.02,33.49-59.04,48.88-20.67,22.7-38.81,47.66-59.95,69.94.81-12.74,6.76-25.52,10.01-37.94,6.44-24.56,13.76-50.68-12.18-66.77-38.28-23.73-69.8,16.9-93.78,41.77-24.75,25.66-47.31,53.62-73.43,77.93,1.33-13.77,6.9-27.79,11.52-40.92,6.95-19.78,18.17-41.66,23.73-61.19,4.52-15.89.45-28.91-14.34-37.18-33.72-18.85-47.71,16.92-58.37,41.42-11.81,27.13-18.01,53.34-34.48,78.42-8.78,13.35-20.17,28.2-30.5,40.44-17.04,20.2-37.54,41.52-61.16,53.77-3.06.29-4.21-6-4.21-8.23.03-23.02,18.84-68.36,28.39-90.49,7.49-17.35,18.54-35.73,24.96-52.98,6.77-18.2-2.93-34.95-20.8-41.11-23.58-8.13-33.49,8.94-43.82,26.47-17.1,29.04-31.05,67.54-39.73,100.15-8.7,32.71-22.85,82.03,14.39,102.33,42.84,23.35,87.5-20.82,113.43-50.49,4.6-5.27,9.29-13.32,14.04-17.94.96-.94,1.28-1.92,2.98-1.51-1.74,12.74-4.04,26.62-3.03,39.49,2.37,30.35,32.5,44.48,56.47,24.41,29.19-24.45,56.28-67.81,82.96-96.89,11.5-12.53,24.83-25.27,38-35.94,1.11.34.37,2.31.24,3.23-4.46,30.31-28.78,101.62,10.55,117.84,26.41,10.9,43.6-11.75,59.18-29.16,22.63-25.29,42.85-53.01,65.93-77.94,2.09-2.26,31.12-32.74,32.48-30.96-4.23,18.56-11.19,36.38-15.49,54.93-7.27,31.38-16.69,79.37,19.81,96.11,32.35,14.82,64.8-6.31,89.11-26.19,2.85-2.34,15.55-15.49,17.96-14.94,27.9,69.65,106.07,60.49,161.13,30.12,32.18-17.75,58.93-43.55,82.79-71.09,2.73,18.83,6.92,36.14,23.15,47.77,39.85,28.55,93.3-14.65,122.27-41.27,12.21-11.22,23.97-26.17,36.46-36.48,1.13-.93,1.62-2.42,3.5-1.99-12.97,52.03-32.36,101.8-58.65,147.81-57.46-3.13-118.6-4.41-183.16-3.8-124.61,1.17-262.26,9.29-409.1,24.15-249.87,25.29-442.6,61.86-444.52,62.22-9.49,1.82-15.72,10.99-13.9,20.48,1.6,8.38,8.93,14.22,17.17,14.22,1.08,0,2.19-.1,3.3-.32,1.9-.36,193.12-36.64,441.48-61.77,161.28-16.33,370.49-30.15,567.52-21.1-9.76,14.42-20.27,28.4-31.56,41.88-10.6,12.68-39.08,39.35-44.67,52.25-7.93,18.29,6.32,33.5,24.66,33.72,37.73.47,89.45-69.18,108.47-98.45,5.25-8.08,10.33-16.42,15.24-24.97,57.05,4.44,112.39,11.09,164.47,20.48,9.51,1.7,18.61-4.61,20.33-14.12,1.71-9.51-4.61-18.61-14.12-20.33ZM938.09,321.11c12.2-19.71,32.58-44.2,52.08-56.84,28.92-18.74,24.71,6.7,13.72,24.7-17.51,28.67-50.82,52.95-81.36,66.01-2.22-2.98,12.84-29.48,15.56-33.87Z"/></svg></a><p>A small project about the value of time.</p></div><nav class="footer-links" aria-label="Footer links"><a href="#preview">How it works</a><a class="footer-story-link" href="/en/history"><span>The story behind Timey</span><span class="story-link-star" aria-hidden="true">✳</span></a><span class="social-links"><a class="social-link" href="https://t.me/timeyby" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M21.8 3.4 2.7 10.8c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 1.8 5.6c.2.7.1 1 1 1 .6 0 .9-.3 1.2-.6l2.4-2.3 4.9 3.6c.9.5 1.6.3 1.8-.8l3.2-15.4c.3-1.4-.5-2-1.9-1.5ZM8.7 13.5 19.8 6.6c.6-.4 1.1-.2.7.2l-9.2 8.3-.4 3.8-2.2-5.4Z" fill-rule="evenodd"/></svg></a><a class="social-link" href="https://www.instagram.com/timey.by?fqnt=MTQzNG1sNmwzMGNsbA==" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></a></span></nav><div class="footer-end"><a href="#">Back to top ↑</a></div></footer></div>
+<script>
+(() => {
+  const pauseIcon = "<svg class=\"timer-icon timer-icon-pause\" viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" fill=\"none\" aria-hidden=\"true\"><rect x=\"6.5\" y=\"5\" width=\"3.5\" height=\"14\" rx=\"1\" fill=\"currentColor\"/><rect x=\"14\" y=\"5\" width=\"3.5\" height=\"14\" rx=\"1\" fill=\"currentColor\"/></svg>";
+  const playIcon = "<svg class=\"timer-icon timer-icon-play\" viewBox=\"0 0 24 24\" width=\"23\" height=\"23\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 5.8a1 1 0 0 1 1.5-.86l10 6.2a1 1 0 0 1 0 1.72l-10 6.2A1 1 0 0 1 8 18.2V5.8Z\" fill=\"currentColor\"/></svg>";
+  const timers = Array.from(document.querySelectorAll('.orbit-timer')).map((card) => ({
+    card,
+    seconds: Number(card.querySelector('.orbit-timer-clock').dataset.seconds),
+    running: card.classList.contains('orbit-illustration'),
+    clock: card.querySelector('.orbit-timer-clock'),
+    button: card.querySelector('.orbit-timer-control')
+  }));
+  function updateButton(timer) {
+    const name = timer.card.querySelector('.orbit-timer-title').textContent;
+    timer.button.innerHTML = timer.running ? pauseIcon : playIcon;
+    timer.button.setAttribute('aria-pressed', String(timer.running));
+    timer.button.setAttribute('aria-label', (timer.running ? 'Pause' : 'Resume') + ' timer for ' + name);
+  }
+  timers.forEach((timer) => {
+    updateButton(timer);
+    timer.button.addEventListener('click', () => {
+      const activate = !timer.running;
+      timers.forEach(other => {
+        other.running = activate && other === timer;
+        updateButton(other);
+      });
+    });
+  });
+  const format = seconds => [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map(v => String(v).padStart(2, '0')).join(':');
+  window.setInterval(() => {
+    timers.forEach(timer => {
+      if (timer.running) {
+        timer.seconds++;
+        timer.clock.textContent = format(timer.seconds);
+      }
+    });
+  }, 1000);
+  for(const menu of document.querySelectorAll('.project-demo-menu')){
+    const card = menu.closest('article');
+    const trigger = card.querySelector('.r59-menu-btn');
+    menu.addEventListener('toggle', () => {
+      if(!menu.matches(':popover-open')) return;
+      const box = trigger.getBoundingClientRect();
+      menu.style.left = Math.max(4, box.right - menu.offsetWidth) + 'px';
+      menu.style.top = Math.max(4, Math.min(box.bottom, innerHeight - menu.offsetHeight - 4)) + 'px';
+    });
+    menu.addEventListener('click', event => {
+      const button = event.target.closest('[data-state]');
+      if(!button) return;
+      const active = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(active));
+      const paid = button.dataset.state === 'paid';
+      button.textContent = paid ? (active ? 'Paid' : 'Unpaid') : (active ? 'Completed' : 'In progress');
+      for (const twin of document.querySelectorAll('[data-demo-id="'+card.dataset.demoId+'"]')) {
+        twin.querySelector('[data-icon="'+button.dataset.state+'"]').hidden = !active;
+        const action = twin.querySelector('[data-state="'+button.dataset.state+'"]');
+        action.setAttribute('aria-pressed', String(active));
+        action.textContent = button.textContent;
+      }
+      menu.hidePopover();
+    });
+  }
+  const statsPeriods={
+    week:{label:'This week',total:'32 <span>h</span> 45 <span>min</span>',names:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],values:[64,78,52,95,73,31,0],tips:['5 h 20 min','6 h 30 min','4 h 20 min','7 h 55 min','6 h 5 min','2 h 35 min','0 h']},
+    month:{label:'This month',total:'124 <span>h</span> 20 <span>min</span>',names:['Wk 1','Wk 2','Wk 3','Wk 4'],values:[60,89,75,87],tips:['24 h 10 min','35 h 25 min','30 h 5 min','34 h 40 min']}
+  };
+  const statsBars=document.getElementById('stats-bars');
+  document.querySelectorAll('.stats-tab').forEach(button=>button.addEventListener('click',()=>{
+    const selected=statsPeriods[button.dataset.period];
+    if(!selected)return;
+    document.querySelectorAll('.stats-tab').forEach(tab=>{const on=tab===button;tab.classList.toggle('is-active',on);tab.setAttribute('aria-pressed',String(on))});
+    document.getElementById('stats-total-label').textContent=selected.label;
+    document.getElementById('stats-total').innerHTML=selected.total;
+    document.getElementById('chart-period-caption').textContent = button.dataset.period === 'week' ? 'By day' : 'By week';
+    statsBars.setAttribute('aria-label','Sample time breakdown: '+selected.names.map((name,i)=>name+' — '+selected.tips[i]).join(', '));
+    statsBars.replaceChildren(...selected.names.map((label,i)=>{
+      const col=document.createElement('div');col.className='stats-bar-col';
+      const bar=document.createElement('div');bar.className='stats-bar';bar.style.setProperty('--bar-size',selected.values[i]+'%');
+      const tip=document.createElement('span');tip.className='stats-bar-tip';tip.textContent=selected.tips[i];
+      const name=document.createElement('span');name.textContent=label;bar.append(tip);col.append(bar,name);return col;
+    }));
+  }));
+
+})();
+</script><script>
+(function(){
+  const header=document.querySelector('header');
+  if(!header)return;
+  function updateHeader(){header.classList.toggle('is-scrolled',window.scrollY>8);}
+  window.addEventListener('scroll',updateHeader,{passive:true});
+  updateHeader();
+})();
+</script><script>
+
+</script></body></html>
