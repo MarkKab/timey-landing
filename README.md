@@ -1,6 +1,6 @@
 # Timey landing
 
-Russian-language landing site for the Timey tracker. The existing Cloudflare Pages site continues to work.
+Russian-, English-, and Belarusian-language landing site for the Timey tracker. The existing Cloudflare Pages site continues to work.
 
 ## Deploy separately to Cloudflare Workers
 
@@ -33,4 +33,4 @@ After changing the Cloudflare production branch from `main` to `feat/hero-v1`, d
 
 ## Search indexing (production Pages)
 
-The canonical public host is `https://timey.by`. Russian and English landing and history pages are listed in `sitemap.xml`; Demo is intentionally noindex. `npm run build` copies the IndexNow public verification file and headers. After a confirmed production Pages update, run `node scripts/notify-indexnow.mjs / /en/ /history /en/history` with only the paths actually added or changed. The command checks live canonical responses before notifying. Do not submit demo, app, or preview URLs; this is not part of the build itself.
+The canonical public host is `https://timey.by`. Russian, English, and Belarusian landing and history pages are listed in `sitemap.xml`; Demo is intentionally noindex. `npm run build` copies the IndexNow public verification file and headers. After a confirmed production Pages update, run `node scripts/notify-indexnow.mjs / /en/ /be/ /history /en/history /be/history` with only the paths actually added or changed. The command checks live canonical responses before notifying. Do not submit demo, app, or preview URLs; this is not part of the build itself.

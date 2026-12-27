@@ -3,21 +3,37 @@
   <url><loc>https://timey.by/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://timey.by/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://timey.by/en/"/>
+    <xhtml:link rel="alternate" hreflang="be" href="https://timey.by/be/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timey.by/"/>
   </url>
   <url><loc>https://timey.by/en/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://timey.by/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://timey.by/en/"/>
+    <xhtml:link rel="alternate" hreflang="be" href="https://timey.by/be/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timey.by/"/>
+  </url>
+  <url><loc>https://timey.by/be/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://timey.by/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timey.by/en/"/>
+    <xhtml:link rel="alternate" hreflang="be" href="https://timey.by/be/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timey.by/"/>
   </url>
   <url><loc>https://timey.by/history</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://timey.by/history"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://timey.by/en/history"/>
+    <xhtml:link rel="alternate" hreflang="be" href="https://timey.by/be/history"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timey.by/history"/>
   </url>
   <url><loc>https://timey.by/en/history</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://timey.by/history"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://timey.by/en/history"/>
+    <xhtml:link rel="alternate" hreflang="be" href="https://timey.by/be/history"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timey.by/history"/>
+  </url>
+  <url><loc>https://timey.by/be/history</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://timey.by/history"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timey.by/en/history"/>
+    <xhtml:link rel="alternate" hreflang="be" href="https://timey.by/be/history"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://timey.by/history"/>
   </url>
 </urlset>

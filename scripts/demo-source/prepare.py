@@ -35,3 +35,66 @@ replace('src/components/ProjectDetailsModal.jsx','preview = false','preview = tr
 # The two brand links leave the demo; the menu Home link stays inside.
 replace('src/components/Layout.jsx', '<Link className="sidebar-logo r59-timey-nav-logo" to="/" aria-label={`Timey — ${t(\'nav.home\')}`}>\n          <Logo />\n        </Link>', '<a className="sidebar-logo r59-timey-nav-logo" data-demo-link href="/" aria-label="Timey: вернуться на главную сайта">\n          <Logo />\n        </a>')
 replace('src/components/Layout.jsx', '<Link className="mobile-logo" to="/" aria-label={`Timey — ${t(\'nav.home\')}`}>\n            <Logo />\n          </Link>', '<a className="mobile-logo" data-demo-link href="/" aria-label="Timey: вернуться на главную сайта">\n            <Logo />\n          </a>')
+
+# Demo localization is URL-controlled and deliberately independent from localStorage.
+# These edits apply ONLY in the pinned, disposable app checkout.
+def import_copy(file, depth='../../'):
+    p=root/file
+    p.write_text(f"import {{ demoCopy }} from '{depth}demo-source/locale.mjs';\n"+p.read_text())
+replace('src/i18n/index.jsx', "import ru from", "import { demoLanguage } from '../../demo-source/locale.mjs';\nimport ru from")
+replace('src/i18n/index.jsx', """  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && LOCALES[saved]) return saved;
+  } catch {}
+  return 'ru';""", "  return demoLanguage;")
+replace('src/i18n/index.jsx', """  if (!LOCALES[id]) return;
+  currentLang = id;
+  try { localStorage.setItem(STORAGE_KEY, id); } catch {}
+  document.documentElement.lang = id;
+  listeners.forEach(fn => fn(id));""", "  // Read-only demo: the landing link sets the language. No preferences are persisted.")
+replace('src/i18n/index.jsx', "const STORAGE_KEY = 'language';\n", "")
+import_copy('src/components/Layout.jsx')
+replace('src/components/Layout.jsx', 'data-demo-link href="/" aria-label="Timey: вернуться на главную сайта"', 'data-demo-link href={demoCopy.landing} aria-label={demoCopy.back}')
+replace('src/components/Layout.jsx', "', непрочитанных: '", "' · ' + demoCopy.unread + ': '")
+import_copy('src/components/ProjectDesignCard.jsx')
+replace('src/components/ProjectDesignCard.jsx','Меню проекта — ${project.name}', '${demoCopy.projectMenu} — ${project.name}')
+replace('src/components/ProjectDesignCard.jsx', "'Сумма не указана'", "demoCopy.priceMissing")
+for title,key in [('Завершён','completed'),('Оплачен','paid')]:
+    replace('src/components/ProjectDesignCard.jsx', f'title="{title}"',f'title={{demoCopy.{key}}}')
+    replace('src/components/ProjectDesignCard.jsx', f'aria-label="{title}"',f'aria-label={{demoCopy.{key}}}')
+for label,key in [('Архивировать','archive'),('Восстановить проект','restore'),('Редактировать','edit'),('Удалить','remove')]:
+    replace('src/components/ProjectDesignCard.jsx', f'>{label}</button>',f'>{{demoCopy.{key}}}</button>')
+import_copy('src/components/ProjectDetailsModal.jsx')
+replace('src/components/ProjectDetailsModal.jsx', "'Демо: заметки не сохраняются'", "demoCopy.notes")
+import_copy('src/pages/Home.jsx')
+replace('src/pages/Home.jsx', 'aria-label="Время проекта"', 'aria-label={demoCopy.projectTime}')
+import_copy('src/pages/Clients.jsx')
+replace('src/pages/Clients.jsx', '>Название</label>', '>{demoCopy.name}</label>')
+replace('src/pages/Clients.jsx', 'placeholder="Название клиента"', 'placeholder={demoCopy.clientName}')
+replace('src/pages/Clients.jsx', '>Градиент клиента · 12 вариантов</label>', '>{demoCopy.clientGradient}</label>')
+replace('src/pages/Clients.jsx', 'Градиент ${index+1}', '${demoCopy.gradient} ${index+1}')
+import_copy('src/pages/Statistics.jsx')
+replace('src/pages/Statistics.jsx', "toLocaleString('ru-RU')", "toLocaleString(document.documentElement.lang)")
+replace('src/pages/Statistics.jsx', '> /час</span>', '> {demoCopy.perHour}</span>')
+import_copy('src/pages/Settings.jsx')
+replace('src/pages/Settings.jsx', 'Новости Timey <UnreadBadge', '{demoCopy.news} <UnreadBadge')
+replace('src/pages/Settings.jsx', '>Валюта статистики</div>', '>{demoCopy.statsCurrency}</div>')
+replace('src/pages/Settings.jsx', 'label="Валюта статистики"', 'label={demoCopy.statsCurrency}')
+replace('src/pages/Settings.jsx', "'Дневная норма'", 'demoCopy.dailyQuota')
+import_copy('src/components/DailyQuota.jsx')
+for label,key in [('Дневная норма выполнена','quotaComplete'),('Осталось отработать','quotaRemaining'),('Успех!','quotaSuccess'),('нет данных','noData'),('норма выполнена','quotaMet'),('норма не выполнена','quotaNotMet')]:
+    replace('src/components/DailyQuota.jsx', repr(label),f'demoCopy.{key}')
+replace('src/components/DailyQuota.jsx', 'aria-label="Выполнение дневной нормы"', 'aria-label={demoCopy.quotaProgress}')
+import_copy('src/components/GoalSetting.jsx')
+replace('src/components/GoalSetting.jsx', '>Цель на день <output', '>{demoCopy.goal} <output')
+replace('src/components/GoalSetting.jsx', '{draft} ч</output>', '{draft} {demoCopy.hourUnit}</output>')
+replace('src/components/GoalSetting.jsx', "draft+' ч'", "draft+' '+demoCopy.hourUnit")
+import_copy('src/components/TimeyNews.jsx')
+replace('src/components/TimeyNews.jsx', 'Непрочитанных: ${count}', '${demoCopy.unread}: ${count}')
+replace('src/components/TimeyNews.jsx', 'Что нового <UnreadBadge', '{demoCopy.whatsNew} <UnreadBadge')
+replace('src/components/TimeyNews.jsx', 'aria-label="Новости Timey"', 'aria-label={demoCopy.news}')
+replace('src/components/TimeyNews.jsx', 'Отметить все прочитанными</button>','{demoCopy.markRead}</button>')
+replace('src/components/TimeyNews.jsx', 'Без сети. Прочтения синхронизируются после подключения.</p>','{demoCopy.newsOffline}</p>')
+replace('src/components/TimeyNews.jsx', 'Повторить загрузку новостей</button>','{demoCopy.newsRetry}</button>')
+for label,key in [('Загрузка…','loading'),('Пока нет новостей','newsEmpty'),('Нет сохранённых публикаций','newsNoSaved')]:
+    replace('src/components/TimeyNews.jsx', repr(label),f'demoCopy.{key}')

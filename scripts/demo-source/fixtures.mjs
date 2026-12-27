@@ -1,3 +1,4 @@
+import { demoCopy } from './locale.mjs';
 const day = (offset=0, hour=0, minute=0) => {
   const now = new Date();
   return new Date(now.getFullYear(), now.getMonth(), now.getDate()+offset, hour, minute).getTime();
@@ -7,33 +8,28 @@ const localKey = stamp => {
   const d=new Date(stamp);
   return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
 };
-export const demoUser = Object.freeze({id:'timey-demo',username:'Демо Timey',role:'user'});
+export const demoUser = Object.freeze({id:'timey-demo',username:demoCopy.demoName,role:'user'});
 const specs=[
-  [1,'Студия «Контур»','#a68bec'],
-  [2,'Бюро «Маяк»','#62bcd0'],
-  [3,'Кофейня «Утро»','#eb9a82'],
-  [4,'Издательство «Поля»','#8bbf91'],
+  [1,demoCopy.clients[0],'#a68bec'],
+  [2,demoCopy.clients[1],'#62bcd0'],
+  [3,demoCopy.clients[2],'#eb9a82'],
+  [4,demoCopy.clients[3],'#8bbf91'],
 ];
 const clients=specs.map(([id,name,color])=>({id,name,color,createdAt:day(-45)}));
 const definitions=[
-  ['Моушн для бренда',1,720,'fixed',true,false,false],
-  ['Лендинг для Маяка',2,55,'hour',true,false,false],
-  ['3D-пакшот кофе',3,480,'fixed',true,false,false],
-  ['Обложка журнала',4,360,'fixed',true,false,false],
-  ['Айдентика кофейни',3,560,'fixed',false,false,false],
-  ['Заставка для подкаста',1,300,'fixed',false,true,true],
-  ['Каталог весенней серии',4,420,'fixed',false,true,true],
+  [demoCopy.projects[0],1,720,'fixed',true,false,false],
+  [demoCopy.projects[1],2,55,'hour',true,false,false],
+  [demoCopy.projects[2],3,480,'fixed',true,false,false],
+  [demoCopy.projects[3],4,360,'fixed',true,false,false],
+  [demoCopy.projects[4],3,560,'fixed',false,false,false],
+  [demoCopy.projects[5],1,300,'fixed',false,true,true],
+  [demoCopy.projects[6],4,420,'fixed',false,true,true],
 ];
 const projects=definitions.map(([name,clientId,rate,billingType,pinned,archived,completed],i)=>({
   id:i+1,name,clientId,color:clients[clientId-1].color,clientName:clients[clientId-1].name,
   rate,billingType,currency:'BYN',pinned,archived,completed,paymentReceived:archived,paid:true,
   projectType:'billable',archivedAt:archived?day(-i-5):null,completedAt:completed?day(-i-6):null,
-  startDate:localKey(day(-22-i)),createdAt:day(-24-i),notes:[
-    'Короткий ролик для запуска новой айдентики. Сначала согласуем аниматик.',
-    'Главная, блок с кейсами и адаптация под телефон.',
-    'Три ракурса и короткая петля для соцсетей.',
-    'Два варианта композиции и подготовка обложки к печати.',
-  ][i] || 'Демонстрационный проект.',
+  startDate:localKey(day(-22-i)),createdAt:day(-24-i),notes:demoCopy.projectNotes[i] || demoCopy.fallbackNote,
 }));
 function snapshot(){
   const blocks=[[1,0,7,20,49],[2,0,8,10,37],[3,0,9,5,72],[4,0,10,22,26],[1,-1,11,0,123],[2,-2,10,0,87],[3,-3,11,30,142],[4,-4,13,20,64],[5,-5,10,0,95],[1,-6,9,30,166],[2,-3,15,0,56],[4,-2,15,30,83],[6,-13,9,0,290],[7,-18,10,0,340]];
@@ -81,9 +77,9 @@ function statistics(entries,q){
 }
 const json=(body,status=200)=>Response.json(body,{status});
 export async function demoApi(input,options={}){
-  if((options.method||'GET').toUpperCase()!=='GET') return json({error:'Демо доступно только для просмотра.'},403);
+  if((options.method||'GET').toUpperCase()!=='GET') return json({error:demoCopy.readOnly},403);
   const raw=typeof input==='string'?input:input?.url;
-  if(!raw?.startsWith('/api/')) return json({error:'Not available in demo'},404);
+  if(!raw?.startsWith('/api/')) return json({error:demoCopy.unavailable},404);
   const {pathname:p,searchParams:q}=new URL(raw,'https://demo.invalid');
   const entries=snapshot();
   if(p==='/api/bootstrap')return json({projects,clients,active:null,today:range(entries,q,'todayStart','todayEnd')});
@@ -101,5 +97,5 @@ export async function demoApi(input,options={}){
   if(p==='/api/auth/email/status')return json({email:'demo@example.com',verified:true});
   const item=p.match(/^\/api\/(projects|clients)\/(\d+)$/);
   if(item)return json((item[1]==='projects'?projects:clients).find(x=>x.id===+item[2])||null);
-  return json({error:'Not available in demo'},404);
+  return json({error:demoCopy.unavailable},404);
 }

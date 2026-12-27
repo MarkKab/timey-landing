@@ -8,6 +8,7 @@ import ScreenSkeleton from '../src/components/ScreenSkeleton';
 import '../src/timeyStyles.js';
 import './demo.css';
 import { demoApi, demoUser } from './fixtures.mjs';
+import { demoLanguage, demoCopy } from './locale.mjs';
 
 const Home=lazy(()=>import('../src/pages/Home'));
 const Clients=lazy(()=>import('../src/pages/Clients'));
@@ -19,11 +20,13 @@ const Privacy=lazy(()=>import('../src/pages/Privacy'));
 
 window.fetch = demoApi;
 document.documentElement.dataset.theme = '';
+document.documentElement.lang = demoLanguage;
+document.title = demoCopy.title;
 const allowed = [
   'a[href^="#/"]','a[data-demo-link]','.sidebar-more-btn','.sidebar-more-item',
   '.timey-card-hit','.timey-client-hit','.r59-client-more','.r59-menu-btn',
   '[role="tab"]','.settings-select-trigger','.timey-filter-trigger',
-  'button.r59-circle-button[aria-label="Закрыть"]','button[aria-label="Close"]',
+  `button.r59-circle-button[aria-label="${demoCopy.close}"]`,'button[aria-label="Close"]',
 ].join(',');
 const controls='button,a[href],input,textarea,select,label,[role="button"],[contenteditable]';
 const allowedControl = el => el.matches(allowed);
@@ -34,7 +37,7 @@ function block(e) {
   e.stopImmediatePropagation();
   if(e.type==='click'){
     const status=document.getElementById('demo-status');
-    status.textContent='Изменения доступны в полной версии Timey.';
+    status.textContent=demoCopy.locked;
     status.classList.add('show');
     clearTimeout(status.timer);
     status.timer=setTimeout(()=>status.classList.remove('show'),2600);
@@ -67,9 +70,9 @@ new MutationObserver(styleControls).observe(document.body,{childList:true,subtre
 createRoot(document.getElementById('root')).render(
   <LanguageProvider><HashRouter><NewsProvider userId={demoUser.id}>
     <Layout user={demoUser}>
-      <aside className="timey-demo-notice" aria-label="Демо Timey">
-        <div><strong>Demo</strong><span>Вымышленные данные · только просмотр</span></div>
-        <a data-demo-link href="https://app.timey.by/">Открыть Timey ↗</a>
+      <aside className="timey-demo-notice" aria-label={demoCopy.demoName}>
+        <div><strong>{demoCopy.badge}</strong><span>{demoCopy.notice}</span></div>
+        <a data-demo-link href="https://app.timey.by/">{demoCopy.open}</a>
       </aside>
       <Suspense fallback={<ScreenSkeleton variant={({ '/':'home','/clients':'clients','/projects':'projects','/statistics':'statistics','/archive':'archive' })[location.hash.slice(1).split('?')[0] || '/'] || 'generic'} />}><Routes>
         <Route path="/" element={<Home/>}/><Route path="/clients" element={<Clients/>}/>
